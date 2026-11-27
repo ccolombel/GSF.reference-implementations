@@ -17,6 +17,14 @@ SCI = (E × I) + M   per R
 
 SCI is a **rate**, not a total. You always express it as carbon-per-something. Doubling R (twice as much useful work for the same energy and hardware) halves SCI, just as halving E does. Total emissions stay the same in that case: say which one you mean.
 
+## What I is, and what it is not
+
+I is the carbon intensity of the electricity the software actually consumes, for the region and time where it runs (a location-based grid figure, average or marginal, with the method stated).
+
+- **Market-based instruments do not reduce SCI.** Renewable energy certificates, power purchase agreements, offsets and provider-level "renewable matching" claims are contractual. They can matter for corporate reporting, but SCI excludes them: they never set I to zero or lower it.
+- **Embodied emissions (M) remain** whatever the electricity source, and reducing E still lowers SCI.
+- **When someone cites a provider's renewable claim,** ask for the regions and hours the workload runs in, and use grid-intensity data for those (grid operator or carbon-intensity data services, or the provider's location-based figures). Do not convert a renewable percentage into a gCO2e/kWh value.
+
 ## What code-level changes can actually move
 
 | SCI term | Can code move it? | Examples |
@@ -40,7 +48,7 @@ Use the pillar language when explaining recommendations to users — it's the vo
 
 ## What this skill should never do
 
-- **Invent quantitative SCI numbers.** Real SCI scores come from measurement tools (CodeCarbon, Cloud Carbon Footprint, Kepler, Impact Framework, cloud-provider carbon dashboards). Without instrumentation, use directional language only ("reduces E", "halves network bytes for this endpoint", "removes a full re-render per visit").
+- **Invent quantitative SCI numbers.** Real SCI scores come from measurement tools (CodeCarbon, Cloud Carbon Footprint, Kepler, Impact Framework, cloud-provider carbon dashboards; check whether a dashboard reports location-based or market-based figures, as only the former fit SCI). Without instrumentation, use directional language only ("reduces E", "halves network bytes for this endpoint", "removes a full re-render per visit").
 - **Claim a code change improves I.** Code can enable carbon-aware behavior; the I term itself only moves when the workload actually runs on cleaner electricity. That's a runtime/deploy outcome.
 - **Treat SCI as a single number to optimize.** It's a rate. Compare SCI before and after the same R. Don't compare "SCI of system A" to "SCI of system B" without confirming R is defined the same way.
 
