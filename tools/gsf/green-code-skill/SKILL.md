@@ -53,7 +53,7 @@ When generating new code:
 
 1. **Identify the workload type** — web frontend, cloud backend, data pipeline, AI/ML inference, agentic AI orchestration, etc. This determines which pattern reference file to consult.
 2. **Pick applicable patterns before writing.** Open the relevant reference file (`references/patterns-development.md`, `patterns-architecture.md`, or `patterns-ai-ml.md`) and pick the 2–5 patterns most relevant to this task. Do not try to apply all patterns.
-3. **Write the code** with those patterns baked in by default — not as an afterthought. Examples: async network calls instead of sync, compressed payloads by default, lazy-loaded images, bounded retries, cache layer in front of LLM calls.
+3. **Write the code** with those patterns baked in by default — not as an afterthought. Examples: async network calls instead of sync, compressed payloads by default, lazy-loaded images, bounded retries, cache layer in front of LLM calls, and processing large collections one item at a time or in bounded batches (streaming) instead of loading them all into memory.
 4. **Emit a "Green Notes" block** at the end of the generated code (as a comment block or a separate section) listing each pattern applied, which SCI term it reduces, and the canonical URL.
 
 ### Generation output template
