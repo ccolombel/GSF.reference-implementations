@@ -100,7 +100,7 @@ These patterns target the energy and emissions profile of agentic AI systems —
 ### Cap the retry budget
 - **Problem:** Unbounded retries on LLM calls, tool calls, or API failures turn transient errors into emissions amplifiers — and into bills.
 - **Detection signals:** `while True` retry loops, exponential backoff without a ceiling, retry-on-any-exception without classification, agentic chains that retry the whole plan on partial failure.
-- **Fix:** Set explicit max attempts (3–5 typical), classify errors (retry only transient ones), use exponential backoff *with a hard ceiling*, fail loud and propagate so the user can intervene.
+- **Fix:** Set explicit max attempts (3–5 typical), classify errors (retry only transient ones), use exponential backoff *with a hard ceiling*, fail loud and propagate so the user can intervene. Never retry a side-effecting call (payment, refund, write, message send) unless it carries an idempotency key or the tool can confirm the earlier attempt did not happen. Add an overall budget per task (attempts, wall time or tokens) so nested retries cannot multiply.
 - **SCI:** Reduces E (avoids runaway calls) and improves R (faster failure → faster correct answer).
 - **Pillar:** Energy efficiency.
 
