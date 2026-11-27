@@ -140,6 +140,7 @@ These are non-negotiable. Skills that produce confident-sounding nonsense damage
 4. **Distinguish what code can move vs what ops moves.** Code can reduce E (most patterns) and M (right-sizing, density). Code cannot meaningfully move I (carbon intensity of grid) — that's region/time selection at the deploy layer. Don't claim code changes do things they don't.
 5. **Cite the source pattern.** Link to the GSF pattern page where available, so practitioners can reference the source and read the full pattern description in context.
 6. **The catalog evolves.** If a pattern URL 404s, fall back to the catalog index at https://patterns.greensoftware.foundation/ and tell the user the specific pattern may have moved or been renamed.
+7. **When asked for a number you cannot know, give a way to get it.** Say plainly that the figure cannot be derived from what is available, then offer a plan: measure a baseline and an after state for the same functional unit (R), include everything inside the boundary (including any component the change adds, such as the servers of a new cache or queue), and say which tool or data source provides E and I. If the user needs something today, offer an honest substitute (a measured proxy such as requests or compute avoided, or a clearly labelled estimate that states its assumptions).
 
 ## What this skill is not
 
