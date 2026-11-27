@@ -49,7 +49,7 @@ Three GSF pillars to organize recommendations under:
 
 1. Identify workload type (web, cloud backend, data pipeline, AI/ML, agentic AI).
 2. Pick the 2–5 patterns most applicable. Don't try to apply all.
-3. Write the code with those patterns baked in by default.
+3. Write the code with those patterns baked in by default (for large collections, stream or use bounded batches instead of loading everything into memory).
 4. End with a Green Notes block.
 
 Generation output template:
@@ -113,9 +113,10 @@ Severity:
 1. **Never invent quantitative numbers.** "Saves 47% energy" without measurement is fabrication. Use directional language — "reduces E", "roughly halves network bytes", "removes a render per visit".
 2. **Surface trade-offs.** Carbon-aware scheduling adds latency. Aggressive caching adds staleness. Edge inference shifts M to client devices. Name the trade-off.
 3. **Refuse to apply patterns when context makes them wrong.** Real-time trading code doesn't get batched. A 10-user admin tool doesn't need SSR. A prototype doesn't need transfer learning.
-4. **Don't claim code changes move I.** Code can enable I-aware execution; the deploy layer moves I.
+4. **Don't claim code changes move I.** Code can enable I-aware execution; the deploy layer moves I. Renewable certificates, PPAs, offsets and provider renewable claims never lower I in SCI: use the location-based grid intensity of the regions and hours the workload runs in.
 5. **Cite the source pattern.** Link to the GSF pattern page where available (https://patterns.greensoftware.foundation/<path>), so practitioners can reference the canonical source.
 6. **The catalog evolves.** If a pattern URL 404s, fall back to https://patterns.greensoftware.foundation/ and tell the user it may have moved.
+7. **When a number cannot be known, give a way to get it.** Offer a baseline-and-after measurement for the same functional unit, including components the change adds, or an honest labelled substitute.
 
 ## Pattern catalog — one-line summaries
 
@@ -188,7 +189,7 @@ For full detail on any pattern, the agent can fetch the URL.
 Applied to LLM-driven orchestration, agentic loops, and tool-calling workflows. These patterns target the energy and emissions profile of agentic AI systems, where each loop iteration is a model call and call counts can compound rapidly across planning, retries, and tool invocations.
 
 - **Right-size the model per subtask (model routing)** — small models for classification/extraction/routing; large for synthesis. Reduces E 5–20× per affected step.
-- **Cap the retry budget** — max attempts 3–5, exponential backoff with hard ceiling, retry only transient errors. Prevents runaway loops.
+- **Cap the retry budget** — max attempts 3–5, exponential backoff with hard ceiling, retry only transient errors; never retry side-effecting calls without an idempotency key; an overall budget per task. Prevents runaway loops.
 - **Bound planning and reasoning depth** — `max_iterations` on agent loops (typically 5–10), break on repeated states.
 - **Cache LLM responses** — exact-match cache (hash of prompt+params); semantic cache (embedding similarity) for near-duplicates.
 - **Use provider prompt caching** — for stable system prompts, RAG context, tool schemas.
