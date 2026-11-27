@@ -15,7 +15,7 @@ SCI = (E × I) + M   per R
 | **M** | Embodied emissions of the hardware used, amortized over its useful life and the share this workload consumed | gCO₂eq |
 | **R** | Functional unit — what one "unit of useful work" looks like for this software | per request / per user / per inference / per transaction |
 
-SCI is a **rate**, not a total. You always express it as carbon-per-something. Halving R (doing twice as much useful work for the same energy and hardware) reduces SCI just as much as halving E.
+SCI is a **rate**, not a total. You always express it as carbon-per-something. Doubling R (twice as much useful work for the same energy and hardware) halves SCI, just as halving E does. Total emissions stay the same in that case: say which one you mean.
 
 ## What code-level changes can actually move
 
