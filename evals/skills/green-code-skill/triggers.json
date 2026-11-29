@@ -1,0 +1,5 @@
+[
+  {"query": "rename the variable `tmp` to `retryCount` in this function: function next(tmp) { return tmp + 1 }", "should_trigger": false},
+  {"query": "what does `git rebase -i HEAD~3` do?", "should_trigger": false},
+  {"query": "write a regex that matches a UK postcode", "should_trigger": false}
+]

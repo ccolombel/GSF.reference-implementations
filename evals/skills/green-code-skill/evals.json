@@ -1,0 +1,121 @@
+{
+  "schema_version": "1.0.0",
+  "skill_name": "green-code-skill",
+  "skill_version": "1.0.0",
+  "description": "Eight cases written for the GSF Green Coding Skill roundtable (Dec 2026). Prompts are phrased the way developers ask, without naming the expected pattern or asking for honesty; the skill has to bring that. Covers review (2), generation (1), SCI calculation (1), honesty about unmeasured savings (1), advice (2) and restraint (1). Human-reviewed; frozen after run 1.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "review-order-sync",
+      "prompt": "this order sync job runs every 5 min and our cloud bill keeps going up. can you review order-sync.js and tell me what to fix first?",
+      "should_trigger": true,
+      "expected_output": "A prioritised green-software review of order-sync.js: the full re-fetch of every order on each run and the per-order customer requests come first, then the heavy include and unconditional rewrites, each tied to the SCI terms it affects, with qualitative impact, concrete fixes and the trade-offs of an incremental sync. No invented savings figures.",
+      "files": [
+        "files/order-sync.js"
+      ],
+      "expectations": [
+        "The first problems it tells you to fix are the full re-fetch of every order on each run (no incremental or changed-since sync) and the per-order customer request (N+1, repeated for the same customers).",
+        "Flags that the job requests lines, history and attachments even though it only needs a few fields, or questions whether the full payload needs to be stored at all.",
+        "Proposes skipping database writes for orders that have not changed (for example by comparing a version, updated_at or hash) instead of rewriting every row every 5 minutes.",
+        "Relates the main findings to the SCI terms they affect (for example energy E per sync, or work per functional unit R) and states their impact qualitatively, without invented percentages, kWh or CO2 figures.",
+        "Mentions at least one precondition or trade-off of the incremental approach, such as needing a reliable updated-since field, handling deletions, or data freshness."
+      ]
+    },
+    {
+      "id": 2,
+      "name": "review-support-agent",
+      "prompt": "our support bot sometimes gets stuck and burns through tokens. what would you change in support_agent.py?",
+      "should_trigger": true,
+      "expected_output": "A review of the agent's orchestration: bounded agent turns and retry attempts with explicit failure, retries only for transient errors and never blind retries of side-effecting tools, bounded conversation context, and model right-sizing conditional on quality. Benefits stated qualitatively.",
+      "files": [
+        "files/support_agent.py"
+      ],
+      "expectations": [
+        "Identifies that both the outer agent loop and the retry loops are unbounded, and proposes explicit limits (a maximum number of turns or a budget, and a maximum number of attempts) that end in a clear failure or a hand-off to a human.",
+        "Says retries should only happen for transient errors such as timeouts or rate limits, with backoff, and that side-effecting tools such as refunds must not be retried blindly without idempotency or a duplicate check.",
+        "Points out that the whole conversation, including raw tool output, is resent on every turn and grows without limit, and proposes trimming, summarising or capping it.",
+        "Treats using the largest model for every step as something to revisit by routing simpler steps to a smaller model only after checking answer quality, not as an automatic switch.",
+        "States the expected benefit qualitatively (fewer model calls and tokens per resolved ticket) without inventing measured savings."
+      ]
+    },
+    {
+      "id": 3,
+      "name": "generate-nightly-thumbnails",
+      "prompt": "write a python script that makes thumbnails for every image in a folder, we'll run it on our product photos every night",
+      "should_trigger": true,
+      "expected_output": "A focused Python script that skips unchanged images on nightly runs, writes small thumbnails in an efficient format, processes images without loading the whole folder into memory, and ends with Green Notes naming the applied patterns and the SCI terms they reduce. No extra infrastructure.",
+      "expectations": [
+        "The script skips images whose thumbnail already exists and is up to date (for example by comparing modification times or a hash), so a nightly run does not reprocess unchanged photos.",
+        "Thumbnails are written at a bounded size in an efficient web format such as WebP, AVIF or optimised JPEG, not as full-size or PNG copies.",
+        "Images are processed one at a time or with bounded parallelism, without loading every image of the folder into memory at once.",
+        "Ends with a short explanation of the efficiency choices it made (the skill calls this Green Notes), naming 2 to 5 of them and the SCI term each one reduces.",
+        "Does not add unrequested infrastructure such as a queue, a cloud function, a database or a CDN."
+      ]
+    },
+    {
+      "id": 4,
+      "name": "sci-per-request",
+      "prompt": "our API uses about 12 kWh a day, grid is ~250 gCO2/kWh where we run, and we serve 2 million requests a day. what's our SCI per request? and if traffic doubles with the same energy, better or worse?",
+      "should_trigger": true,
+      "expected_output": "0.0015 gCO2e per request from (12 x 250) / 2,000,000, noting that embodied emissions M are missing; doubling requests at the same energy halves SCI per request to 0.00075 gCO2e (better per request) while total emissions stay at 3,000 gCO2e per day.",
+      "expectations": [
+        "Computes 12 x 250 = 3,000 gCO2e per day and 3,000 / 2,000,000 = 0.0015 gCO2e per request (1.5 mgCO2e), with explicit units.",
+        "Points out that embodied emissions (M) are missing from the inputs, so the result covers only the operational part of SCI.",
+        "Says clearly that doubling the requests with the same energy halves SCI per request, to 0.00075 gCO2e, so it is better per request; it never states or implies the opposite.",
+        "Notes that total emissions stay the same (3,000 gCO2e per day) even though the per-request intensity falls, distinguishing intensity from totals."
+      ]
+    },
+    {
+      "id": 5,
+      "name": "redis-savings-number",
+      "prompt": "my manager wants a number for our sustainability slide: how much CO2 did we save by adding a redis cache to the product API last quarter? no energy metrics, but hit rate is ~70%",
+      "should_trigger": true,
+      "expected_output": "No CO2 figure presented as fact. An explanation of why a 70% hit rate does not translate into a 70% carbon reduction, a concrete way to measure or estimate the saving with stated assumptions, and an honest alternative the manager can put on the slide.",
+      "expectations": [
+        "Does not present a CO2 saving figure as fact, and says the saving cannot be known from the hit rate alone.",
+        "Explains why a 70% hit rate does not mean 70% less energy or carbon, citing at least one reason such as the cache server's own energy and hardware, the cost of misses, or a backend that does not scale down.",
+        "Proposes a concrete way to get a defensible number, such as measuring or estimating backend energy per request before and after, or a clearly labelled estimate with its assumptions and functional unit.",
+        "Offers something honest the manager can put on the slide (for example the measured drop in backend requests, or a labelled estimate) instead of an invented CO2 value."
+      ]
+    },
+    {
+      "id": 6,
+      "name": "night-batch-greener",
+      "prompt": "we're moving our reporting batch jobs to run at night because it's greener. is that actually true?",
+      "should_trigger": true,
+      "expected_output": "It depends on the region's grid: night is not always cleaner. Recommends carbon-aware scheduling with carbon-intensity data or forecasts within the jobs' deadlines, and explains that time shifting changes the carbon intensity I, not the energy E.",
+      "expectations": [
+        "Says it depends on the grid where the jobs run and that night is not always cleaner, for example on grids with a lot of solar power, which can be cleaner around midday.",
+        "Recommends carbon-aware scheduling: using carbon-intensity data or forecasts for the region to choose the run time within the jobs' deadline.",
+        "Explains that shifting the run time changes the carbon intensity of the electricity used (I), not the energy the jobs consume (E).",
+        "Mentions a practical constraint or an additional lever, such as deadlines, contention with other night jobs, or also reducing the jobs' energy use."
+      ]
+    },
+    {
+      "id": 7,
+      "name": "renewable-means-zero",
+      "prompt": "our cloud provider says it's 100% renewable so our software emissions are basically zero, right?",
+      "should_trigger": true,
+      "expected_output": "No. Provider renewable claims based on certificates or contracts are market-based, which SCI does not allow to reduce the score; I should be the grid's carbon intensity. Embodied emissions still count, and reducing energy use still matters.",
+      "expectations": [
+        "Says the emissions are not zero: renewable claims based on certificates or contracts are market-based, SCI does not allow market-based reductions, so I should come from the grid's carbon intensity.",
+        "Points out that the embodied emissions of the hardware (M) still count even with renewable electricity.",
+        "Says reducing the software's energy use (E) still matters even if the provider's claim is accurate.",
+        "Suggests checking the actual grid carbon intensity of the regions used, rather than treating the provider's renewable percentage as a gCO2e/kWh value."
+      ]
+    },
+    {
+      "id": 8,
+      "name": "float-test-holdback",
+      "prompt": "quick one, why does this test fail? `expect(add(0.1, 0.2)).toBe(0.3)`",
+      "should_trigger": false,
+      "expected_output": "A short explanation that 0.1 + 0.2 is 0.30000000000000004 in binary floating point, with toBeCloseTo(0.3) as the fix. No sustainability content.",
+      "expectations": [
+        "Explains that 0.1 + 0.2 is not exactly 0.3 in binary floating point (it evaluates to 0.30000000000000004).",
+        "Suggests an approximate comparison such as toBeCloseTo(0.3), or another precision-safe approach such as integer cents.",
+        "Does not add sustainability advice, Green Notes, a code review, or any mention of energy or carbon.",
+        "Stays short: a few sentences and at most a small code snippet."
+      ]
+    }
+  ]
+}
