@@ -404,8 +404,7 @@
   var steps = document.getElementById('try-steps');
   steps.appendChild(el('li', {}, ['Install ', el('a', { href: 'https://marketplace.visualstudio.com/items?itemName=AmadeusITGroup.prompt-registry', text: 'AI Primitives Hub' }), ' from the VS Code Marketplace.']));
   if (data.hasHubConfig) {
-    var url = new URL('hub-config.yml', location.href).href;
-    steps.appendChild(el('li', {}, ['Import this hub by URL: ', el('code', { text: url })]));
+    steps.appendChild(el('li', {}, ['In the extension, choose Import Hub, then GitHub Repository. Enter ', el('code', { text: 'ccolombel/GSF.reference-implementations' }), ' and the branch ', el('code', { text: 'gh-pages' }), '.']));
   }
   steps.appendChild(el('li', { text: 'Install the Green Code collection from the hub.' }));
 })();
