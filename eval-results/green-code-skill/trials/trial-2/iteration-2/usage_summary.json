@@ -1,0 +1,399 @@
+{
+  "eval_agents": [
+    {
+      "eval_id": "eval-1",
+      "input_cache_write_tokens": 4531,
+      "input_cached_tokens": 43588,
+      "input_tokens": 48128,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1238,
+      "output_tokens": 2232,
+      "role": "comparator",
+      "total_api_duration_ms": 15995,
+      "total_tokens": 50360
+    },
+    {
+      "eval_id": "eval-1",
+      "input_cache_write_tokens": 21880,
+      "input_cached_tokens": 226571,
+      "input_tokens": 248478,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 4045,
+      "output_tokens": 6087,
+      "role": "executor",
+      "total_api_duration_ms": 46906,
+      "total_tokens": 254565,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-1",
+      "input_cache_write_tokens": 6669,
+      "input_cached_tokens": 129333,
+      "input_tokens": 136026,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1199,
+      "output_tokens": 3479,
+      "role": "grader",
+      "total_api_duration_ms": 25608,
+      "total_tokens": 139505,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-2",
+      "input_cache_write_tokens": 3596,
+      "input_cached_tokens": 43330,
+      "input_tokens": 46935,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 430,
+      "output_tokens": 1459,
+      "role": "comparator",
+      "total_api_duration_ms": 10912,
+      "total_tokens": 48394
+    },
+    {
+      "eval_id": "eval-2",
+      "input_cache_write_tokens": 17775,
+      "input_cached_tokens": 124584,
+      "input_tokens": 142377,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1657,
+      "output_tokens": 3591,
+      "role": "executor",
+      "total_api_duration_ms": 26597,
+      "total_tokens": 145968,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-2",
+      "input_cache_write_tokens": 3785,
+      "input_cached_tokens": 75426,
+      "input_tokens": 79226,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 749,
+      "output_tokens": 2271,
+      "role": "grader",
+      "total_api_duration_ms": 17478,
+      "total_tokens": 81497,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-3",
+      "input_cache_write_tokens": 7977,
+      "input_cached_tokens": 134368,
+      "input_tokens": 142372,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1620,
+      "output_tokens": 3129,
+      "role": "comparator",
+      "total_api_duration_ms": 26192,
+      "total_tokens": 145501
+    },
+    {
+      "eval_id": "eval-3",
+      "input_cache_write_tokens": 20140,
+      "input_cached_tokens": 119629,
+      "input_tokens": 139787,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 4043,
+      "output_tokens": 7697,
+      "role": "executor",
+      "total_api_duration_ms": 50833,
+      "total_tokens": 147484,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-3",
+      "input_cache_write_tokens": 5443,
+      "input_cached_tokens": 80119,
+      "input_tokens": 85577,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 604,
+      "output_tokens": 2237,
+      "role": "grader",
+      "total_api_duration_ms": 16378,
+      "total_tokens": 87814,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-4",
+      "input_cache_write_tokens": 3852,
+      "input_cached_tokens": 98585,
+      "input_tokens": 102458,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1497,
+      "output_tokens": 2714,
+      "role": "comparator",
+      "total_api_duration_ms": 22852,
+      "total_tokens": 105172
+    },
+    {
+      "eval_id": "eval-4",
+      "input_cache_write_tokens": 12332,
+      "input_cached_tokens": 73463,
+      "input_tokens": 85807,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1683,
+      "output_tokens": 2674,
+      "role": "executor",
+      "total_api_duration_ms": 20625,
+      "total_tokens": 88481,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-4",
+      "input_cache_write_tokens": 2638,
+      "input_cached_tokens": 72912,
+      "input_tokens": 75690,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 421,
+      "output_tokens": 1837,
+      "role": "grader",
+      "total_api_duration_ms": 14171,
+      "total_tokens": 77527,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-5",
+      "input_cache_write_tokens": 3421,
+      "input_cached_tokens": 84197,
+      "input_tokens": 87636,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 957,
+      "output_tokens": 2144,
+      "role": "comparator",
+      "total_api_duration_ms": 17442,
+      "total_tokens": 89780
+    },
+    {
+      "eval_id": "eval-5",
+      "input_cache_write_tokens": 20262,
+      "input_cached_tokens": 132712,
+      "input_tokens": 163667,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 2274,
+      "output_tokens": 3573,
+      "role": "executor",
+      "total_api_duration_ms": 31701,
+      "total_tokens": 167240,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-5",
+      "input_cache_write_tokens": 2860,
+      "input_cached_tokens": 42815,
+      "input_tokens": 46244,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 894,
+      "output_tokens": 1984,
+      "role": "grader",
+      "total_api_duration_ms": 13326,
+      "total_tokens": 48228,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-6",
+      "input_cache_write_tokens": 3688,
+      "input_cached_tokens": 83902,
+      "input_tokens": 87608,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1445,
+      "output_tokens": 2713,
+      "role": "comparator",
+      "total_api_duration_ms": 21210,
+      "total_tokens": 90321
+    },
+    {
+      "eval_id": "eval-6",
+      "input_cache_write_tokens": 16015,
+      "input_cached_tokens": 121150,
+      "input_tokens": 137183,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1945,
+      "output_tokens": 3148,
+      "role": "executor",
+      "total_api_duration_ms": 25751,
+      "total_tokens": 140331,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-6",
+      "input_cache_write_tokens": 2534,
+      "input_cached_tokens": 58106,
+      "input_tokens": 60786,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 734,
+      "output_tokens": 1952,
+      "role": "grader",
+      "total_api_duration_ms": 15039,
+      "total_tokens": 62738,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-7",
+      "input_cache_write_tokens": 3640,
+      "input_cached_tokens": 83902,
+      "input_tokens": 87560,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1134,
+      "output_tokens": 2277,
+      "role": "comparator",
+      "total_api_duration_ms": 19700,
+      "total_tokens": 89837
+    },
+    {
+      "eval_id": "eval-7",
+      "input_cache_write_tokens": 12571,
+      "input_cached_tokens": 121666,
+      "input_tokens": 134255,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 2614,
+      "output_tokens": 4467,
+      "role": "executor",
+      "total_api_duration_ms": 30991,
+      "total_tokens": 138722,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-7",
+      "input_cache_write_tokens": 3566,
+      "input_cached_tokens": 58285,
+      "input_tokens": 61863,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1534,
+      "output_tokens": 2873,
+      "role": "grader",
+      "total_api_duration_ms": 20652,
+      "total_tokens": 64736,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-8",
+      "input_cache_write_tokens": 5060,
+      "input_cached_tokens": 143498,
+      "input_tokens": 148588,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1513,
+      "output_tokens": 3902,
+      "role": "comparator",
+      "total_api_duration_ms": 30228,
+      "total_tokens": 152490
+    },
+    {
+      "eval_id": "eval-8",
+      "input_cache_write_tokens": 9115,
+      "input_cached_tokens": 105662,
+      "input_tokens": 114987,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 1636,
+      "output_tokens": 2437,
+      "role": "executor",
+      "total_api_duration_ms": 20327,
+      "total_tokens": 117424,
+      "variant": "current_skill"
+    },
+    {
+      "eval_id": "eval-8",
+      "input_cache_write_tokens": 2879,
+      "input_cached_tokens": 59151,
+      "input_tokens": 62305,
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 929,
+      "output_tokens": 2244,
+      "role": "grader",
+      "total_api_duration_ms": 15308,
+      "total_tokens": 64549,
+      "variant": "current_skill"
+    }
+  ],
+  "eval_count": 8,
+  "other_agents": [
+    {
+      "input_cache_write_tokens": 35574,
+      "input_cached_tokens": 265053,
+      "input_tokens": 300648,
+      "label": "Analyzer",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 2613,
+      "output_tokens": 6327,
+      "total_api_duration_ms": 58872,
+      "total_tokens": 306975
+    },
+    {
+      "input_cache_write_tokens": 54858,
+      "input_cached_tokens": 964136,
+      "input_tokens": 1019063,
+      "label": "Runner",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "output_reasoning_tokens": 7328,
+      "output_tokens": 21222,
+      "total_api_duration_ms": 152629,
+      "total_tokens": 1040285
+    }
+  ],
+  "schema_version": 1,
+  "session": {
+    "input_cache_write_tokens": 286661,
+    "input_cached_tokens": 3546143,
+    "input_tokens": 3845254,
+    "models": [
+      "gpt-6-luna"
+    ],
+    "output_reasoning_tokens": 46736,
+    "output_tokens": 100670,
+    "total_api_duration_ms": 767723,
+    "total_tokens": 3945924
+  },
+  "source": "copilot-cli"
+}

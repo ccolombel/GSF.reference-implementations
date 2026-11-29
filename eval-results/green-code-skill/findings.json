@@ -1,0 +1,66 @@
+[
+  {
+    "evalId": 7,
+    "evidence": "eval 7, checks 1 and 4 failed in both arms; the skill's references never mention market-based claims",
+    "finding": "The skill did not know that SCI excludes renewable certificates, PPAs and offsets.",
+    "fix": "Added what I is and is not to references/sci-formula.md, and a location- vs market-based caveat for carbon dashboards.",
+    "commit": "e5b85b5",
+    "measured": true
+  },
+  {
+    "evalId": 5,
+    "evidence": "eval 5, check 3 failed in both arms",
+    "finding": "Asked for an unknowable CO2 number, the skill refused to invent one but gave no concrete way to get it.",
+    "fix": "New honesty rule: offer a measurement plan for the same functional unit, including components the change adds, or an honest labelled substitute.",
+    "commit": "440d90d",
+    "measured": true
+  },
+  {
+    "evalId": 3,
+    "evidence": "eval 3, check 3 failed only with the skill (the analyzer's single skill-hurts expectation)",
+    "finding": "Generated code loaded the whole collection instead of streaming it.",
+    "fix": "Generation defaults now include streaming or bounded batches for large collections.",
+    "commit": "725b3ee",
+    "measured": true
+  },
+  {
+    "evalId": 2,
+    "evidence": "eval 2, blind comparison preferred the answer without the skill for hard limits and side-effecting retries",
+    "finding": "The retry guidance did not cover side-effecting calls or an overall per-task budget.",
+    "fix": "Retry-budget pattern: no blind retries of side-effecting calls without an idempotency key; an overall budget per task.",
+    "commit": "36e1b08",
+    "measured": true
+  },
+  {
+    "evalId": 4,
+    "evidence": "known defect in references/sci-formula.md; eval 4 passed in both arms, so no failure was observed",
+    "finding": "The SCI reference said halving R reduces SCI; it is doubling R.",
+    "fix": "Corrected the sentence and added the intensity-vs-total distinction.",
+    "commit": "10457ca",
+    "measured": false
+  },
+  {
+    "evalId": 4,
+    "evidence": "eval 4: both arms passed all 4 checks",
+    "finding": "The SCI arithmetic case does not tell the arms apart for this model.",
+    "fix": "none (case does not discriminate)",
+    "commit": null,
+    "measured": true
+  },
+  {
+    "evalId": 8,
+    "evidence": "eval 8: restraint held in both arms; the comparator slightly preferred the answer without the skill for mentioning that toBe uses strict equality",
+    "finding": "No over-application of the skill on an unrelated task.",
+    "fix": "none",
+    "commit": null,
+    "measured": true
+  },
+  {
+    "evalId": null,
+    "evidence": "triggering check v0.1.0: picked 7/7 when it should, 0/4 when it should not (clear-cut prompts); 15/18 and 0/18 on the harder prompts",
+    "finding": "The description triggers correctly on the clear-cut prompts.",
+    "fix": "No change in v0.2.0. The harder prompts found misses; the fix tried for them was not shipped.",
+    "commit": null,
+    "measured": true
+  }
+]

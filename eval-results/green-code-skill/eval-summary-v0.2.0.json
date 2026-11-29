@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "items": {
+    "green-code-skill": {
+      "kind": "skill",
+      "framework": {
+        "name": "skill-eval",
+        "version": "skill-eval 2b78340"
+      },
+      "suite": {
+        "evalCount": 8,
+        "sha256": "cb0361823789c94413847a30f8dcb4035fac1dac11cc743fba7c64bac0b4e28a",
+        "path": "evals/skills/green-code-skill/evals.json"
+      },
+      "latest": {
+        "iteration": 2,
+        "date": "2026-11-27T20:06:26.591170+00:00",
+        "evalsRun": 8,
+        "harness": "copilot-cli 1.0.106",
+        "models": [
+          "gpt-6-luna"
+        ],
+        "passRate": {
+          "withSkill": 0.9541666666666666,
+          "withoutSkill": 0.7146,
+          "previous": 0.8708
+        },
+        "blindComparison": {
+          "mode": "regression",
+          "skillWins": 15,
+          "otherWins": 9,
+          "ties": 0
+        },
+        "usage": {
+          "totalTokens": 13221857,
+          "durationSeconds": 2345.953
+        },
+        "reportUrl": "https://ccolombel.github.io/GSF.reference-implementations/report/",
+        "trials": {
+          "count": 3,
+          "passRateWithSkill": {
+            "min": 0.9437,
+            "max": 0.9688
+          },
+          "passRateWithoutSkill": {
+            "min": 0.6,
+            "max": 0.8313
+          }
+        },
+        "activation": {
+          "shouldTrigger": {
+            "total": 18,
+            "triggered": 15
+          },
+          "shouldNotTrigger": {
+            "total": 18,
+            "triggered": 0
+          }
+        }
+      },
+      "history": [
+        {
+          "iteration": 1,
+          "date": "2026-11-27T19:22:25.444362+00:00",
+          "skillVersion": "0.1.0",
+          "evalsRun": 8,
+          "passRateWithSkill": 0.8708,
+          "passRateWithoutSkill": 0.7146,
+          "totalTokens": 16655906
+        },
+        {
+          "iteration": 2,
+          "date": "2026-11-27T20:06:26.591170+00:00",
+          "skillVersion": "0.2.0",
+          "evalsRun": 8,
+          "passRateWithSkill": 0.9541666666666666,
+          "passRateWithoutSkill": 0.7146,
+          "totalTokens": 13221857
+        }
+      ]
+    }
+  }
+}

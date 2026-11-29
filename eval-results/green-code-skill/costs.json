@@ -50,6 +50,46 @@
     "credits": 17.53
   },
   {
+    "run": "trial-1 improved skill (regression)",
+    "scope": "full",
+    "arms": 1,
+    "evals": 8,
+    "totalTokens": 4337247,
+    "cachedInputTokens": 3828534,
+    "durationSeconds": 761.284,
+    "credits": 13.82
+  },
+  {
+    "run": "trial-2 improved skill (regression)",
+    "scope": "full",
+    "arms": 1,
+    "evals": 8,
+    "totalTokens": 3945924,
+    "cachedInputTokens": 3546143,
+    "durationSeconds": 767.723,
+    "credits": 12.29
+  },
+  {
+    "run": "trial-3 improved skill (regression)",
+    "scope": "full",
+    "arms": 1,
+    "evals": 8,
+    "totalTokens": 4938686,
+    "cachedInputTokens": 4465939,
+    "durationSeconds": 816.946,
+    "credits": 14.25
+  },
+  {
+    "run": "triggering-v0.2.0",
+    "scope": "triggering",
+    "arms": 1,
+    "evals": 11,
+    "totalTokens": 640800,
+    "cachedInputTokens": null,
+    "durationSeconds": null,
+    "credits": 3.15
+  },
+  {
     "run": "triggering-hard (original description: v0.1.0 and v0.2.0)",
     "scope": "triggering",
     "arms": 1,
@@ -58,5 +98,45 @@
     "cachedInputTokens": null,
     "durationSeconds": null,
     "credits": 13.01
+  },
+  {
+    "run": "experiment 0.3.0, not shipped: triggering-hard",
+    "scope": "triggering",
+    "arms": 1,
+    "evals": 36,
+    "totalTokens": 3158300,
+    "cachedInputTokens": null,
+    "durationSeconds": null,
+    "credits": 12.85
+  },
+  {
+    "run": "experiment 0.3.0, not shipped: trial-1 (regression)",
+    "scope": "full",
+    "arms": 1,
+    "evals": 8,
+    "totalTokens": 4221210,
+    "cachedInputTokens": 3741542,
+    "durationSeconds": 831.714,
+    "credits": 13.77
+  },
+  {
+    "run": "experiment 0.3.0, not shipped: trial-2 (regression)",
+    "scope": "full",
+    "arms": 1,
+    "evals": 8,
+    "totalTokens": 5484486,
+    "cachedInputTokens": 4922933,
+    "durationSeconds": 903.632,
+    "credits": 16.32
+  },
+  {
+    "run": "experiment 0.3.0, not shipped: trial-3 (regression)",
+    "scope": "full",
+    "arms": 1,
+    "evals": 8,
+    "totalTokens": 3947619,
+    "cachedInputTokens": 3552120,
+    "durationSeconds": 772.47,
+    "credits": 12.44
   }
 ]
