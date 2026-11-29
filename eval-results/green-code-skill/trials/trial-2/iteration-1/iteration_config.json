@@ -1,0 +1,29 @@
+{
+  "iteration": 1,
+  "mode": "baseline",
+  "eval_classification": {
+    "existing": [],
+    "new": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "total_executors": 16,
+  "skipped_without_skill": 0,
+  "ab_seed": 3813417560,
+  "git_status_baseline": [
+    ".github/skills/skill-eval-runner/scripts/__pycache__/",
+    "copilot-logs/",
+    "copilot.log",
+    "instruction-list.json",
+    "sessions-before.txt",
+    "skill-list.json"
+  ],
+  "skill_version": "0.1.0"
+}

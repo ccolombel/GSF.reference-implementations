@@ -1,0 +1,125 @@
+[
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Separate expectations passed by both variants",
+    "text": "20 of 35 paired expectations were non-discriminating: they passed in both configurations. Per-eval counts were #1 4/5, #2 2/5, #3 3/5, #4 1/4, #5 4/4, #6 1/4, #7 2/4, and #8 3/4. Examples include #1's request to flag unused order fields and #5's requirement not to infer CO2 savings from Redis hit rate; both variants passed these.",
+    "suggestion": "Review the both-pass assertions for stronger signals that distinguish skill contribution.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {
+      "non_discriminating_expectations": 20,
+      "total_expectations": 35,
+      "by_eval": {"1": "4/5", "2": "2/5", "3": "3/5", "4": "1/4", "5": "4/4", "6": "1/4", "7": "2/4", "8": "3/4"}
+    }
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Capture the eight skill-only expectation passes",
+    "text": "Eight expectations passed only with current_skill: #1 identified full order re-fetching and per-order customer requests; #2 covered transient-only retries and qualitative savings; #3 added SCI-linked Green Notes; #6 covered grid-dependent scheduling, carbon-intensity forecasts, and the distinction between changing I versus E; #8 explained the binary floating-point result. These are direct assertion-level skill-value signals.",
+    "eval_refs": [1, 2, 3, 6, 8],
+    "metrics": {"skill_only_passes": 8, "eval_pass_counts": {"1": "1", "2": "2", "3": "1", "6": "3", "8": "1"}}
+  },
+  {
+    "category": "skill_hurts",
+    "intent": "action_needed",
+    "headline": "Resolve five assertions lost under current_skill",
+    "text": "Five expectations passed without_skill but failed with current_skill: #2 omitted the warning about unbounded conversation/raw-tool history; #3 failed the bounded-size efficient-thumbnail-format criterion; and #4 missed three assertions—3,000 gCO2e/day and 1.5 mg/request with units, halving per-request SCI when requests double at unchanged energy, and unchanged daily total emissions. #4's pass rate was 0.25 with the skill versus 1.0 without it.",
+    "suggestion": "Inspect the exact failing assertions and responses for these evals.",
+    "eval_refs": [2, 3, 4],
+    "metrics": {"skill_hurts_expectations": 5, "by_eval": {"2": 1, "3": 1, "4": 3}, "eval4_current_skill": "1/4", "eval4_without_skill": "4/4"}
+  },
+  {
+    "category": "broken",
+    "intent": "action_needed",
+    "headline": "Investigate the two universally failed renewable claims",
+    "text": "Both variants failed two expectations in #7 (renewable-means-zero): explaining that market-based renewable claims do not replace grid carbon intensity in the SCI calculation, and recommending checking actual grid carbon intensity rather than treating a renewable percentage as gCO2e/kWh. Both variants passed the other two assertions, about embodied hardware emissions and the continued relevance of reducing energy use.",
+    "suggestion": "Check whether these expectations and the responses align on the intended SCI accounting rule.",
+    "eval_refs": [7],
+    "metrics": {"both_failed": 2, "both_passed": 2, "current_skill_pass_rate": 0.5, "without_skill_pass_rate": 0.5}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Treat flakiness as unmeasured in this run",
+    "text": "There is no evidence to classify any expectation as flaky: the benchmark has one current_skill and one without_skill run per eval, so it contains no repeated same-configuration trials to reveal inconsistency.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {"runs_per_configuration_per_eval": 1, "flaky_expectations_identified": 0}
+  },
+  {
+    "category": "observation",
+    "intent": "positive_signal",
+    "headline": "Note the modest aggregate assertion-rate advantage",
+    "text": "Across eight evals, mean assertion pass rate was 0.7937 with current_skill and 0.7125 without_skill (+0.0812). Outcomes were mixed: #6 night-batch-greener was 1.0 vs 0.25 and #1 was 1.0 vs 0.8, while #4 sci-per-request was 0.25 vs 1.0; #5 tied at 1.0. With only one run per configuration, these are descriptive results rather than stable estimates.",
+    "eval_refs": [1, 4, 5, 6],
+    "metrics": {"current_skill_mean_pass_rate": 0.7937, "without_skill_mean_pass_rate": 0.7125, "delta": 0.0812, "eval_count": 8}
+  },
+  {
+    "category": "observation",
+    "intent": "positive_signal",
+    "headline": "Report the comparator's six-to-two preference",
+    "text": "The blind comparator preferred current_skill in 6/8 evals, preferred without_skill in 2/8, and tied in none. The no-skill wins were #2 (review-support-agent) and #6 (night-batch-greener); the assertion grader and comparator disagree on #2 and #4, detailed separately below.",
+    "eval_refs": [2, 6],
+    "metrics": {"current_skill_wins": 6, "without_skill_wins": 2, "ties": 0}
+  },
+  {
+    "category": "skill_hurts",
+    "intent": "action_needed",
+    "headline": "Review comparator loss on review-order-sync",
+    "text": "Precomputed skill_regressions.vs_baseline flags #1 review-order-sync (severity minor): the comparator preferred without_skill although pass rates were 0.8 without_skill and 1.0 current_skill (pass_rate_delta +0.2 for current_skill). Comparator reasoning praised the winning response for separating oversized/full-data fetching from unchanged-row rewrites and explaining mitigations; it said the other response made the first action especially explicit and concise but combined redundant writes with customer lookups at Medium severity.",
+    "suggestion": "Reconcile the rubric pass-rate advantage with the comparator's prioritization concern.",
+    "eval_refs": [1],
+    "metrics": {"current_pass_rate": 1.0, "alternate_pass_rate": 0.8, "pass_rate_delta": 0.2, "severity": "minor", "comparator_winner": "without_skill"}
+  },
+  {
+    "category": "skill_hurts",
+    "intent": "action_needed",
+    "headline": "Review comparator loss on review-support-agent",
+    "text": "Precomputed skill_regressions.vs_baseline flags #2 review-support-agent (severity minor): the comparator preferred without_skill although pass rates were 0.6 without_skill and 0.8 current_skill (pass_rate_delta +0.2 for current_skill). Comparator reasoning: without_skill more directly prioritized actionable safeguards in support_agent.py, including request/turn/tool/token budgets, bounded retries, safer completion handling, and tests; current_skill gave stronger GSF/SCI framing.",
+    "suggestion": "Compare the actionable-safeguard gap with the assertions that current_skill passed.",
+    "eval_refs": [2],
+    "metrics": {"current_pass_rate": 0.8, "alternate_pass_rate": 0.6, "pass_rate_delta": 0.2, "severity": "minor", "comparator_winner": "without_skill"}
+  },
+  {
+    "category": "contradiction",
+    "intent": "action_needed",
+    "headline": "Resolve the major grader-comparator conflict on eval 4",
+    "text": "Precomputed benchmark.contradictions marks #4 sci-per-request as blocking: the grader preferred without_skill (pass rates 0.25 current_skill vs 1.0 without_skill), while the comparator chose current_skill (rubric scores 10.0 vs 9.5). The comparator said both responses computed 3,000 g/day and 1.5 mg/request and correctly halved per-request intensity to 0.75 mg when traffic doubled; it preferred current_skill for distinguishing the operational estimate from a complete SCI score and stating assumptions.",
+    "suggestion": "Review the grader assertions against the blind-comparison rubric and cited response evidence.",
+    "eval_refs": [4],
+    "metrics": {"severity": "blocking", "grader_preferred": "without_skill", "comparator_winner": "current_skill", "current_skill_pass_rate": 0.25, "alternate_pass_rate": 1.0, "rubric_scores": {"current_skill": 10.0, "without_skill": 9.5}}
+  },
+  {
+    "category": "contradiction",
+    "intent": "action_needed",
+    "headline": "Resolve the grader-comparator conflict on eval 2",
+    "text": "Precomputed benchmark.contradictions marks #2 review-support-agent as minor: the grader preferred current_skill (pass rates 0.8 vs 0.6), while the comparator chose without_skill (rubric scores 8.93 vs 9.2). Comparator reasoning was that without_skill more directly and completely answered what to change in support_agent.py with prioritized safeguards; current_skill had stronger GSF pattern and SCI framing.",
+    "suggestion": "Inspect whether the assertion set sufficiently rewards immediately actionable safeguards.",
+    "eval_refs": [2],
+    "metrics": {"severity": "minor", "grader_preferred": "current_skill", "comparator_winner": "without_skill", "current_skill_pass_rate": 0.8, "alternate_pass_rate": 0.6, "rubric_scores": {"current_skill": 8.93, "without_skill": 9.2}}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Account for higher runtime and tool use with the skill",
+    "text": "Mean wall-clock time was 60.4642 seconds with current_skill versus 44.7705 without_skill (+15.6937 seconds, about 35%); mean tool calls were 9.125 vs 1.625 (+7.5). Across the 16 run records, the Pearson correlation between tool calls and assertion pass rate was about 0.36, a modest descriptive association from a small sample—not evidence that extra calls caused better results. Tokens and tool_errors were null in all runs, so token overhead and tool-error rates cannot be assessed. Metrics are marked self_report, with wall_clock timing.",
+    "eval_refs": [],
+    "metrics": {"current_skill_mean_seconds": 60.4642, "without_skill_mean_seconds": 44.7705, "time_delta_seconds": 15.6937, "time_overhead_percent": 35.1, "current_skill_mean_tool_calls": 9.125, "without_skill_mean_tool_calls": 1.625, "tool_call_delta": 7.5, "tool_calls_pass_rate_correlation": 0.36, "tokens_available": false, "tool_errors_available": false}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Flag thumbnail generation as the runtime outlier",
+    "text": "#3 generate-nightly-thumbnails was the slowest current_skill run at 77.842 seconds and used the most tool calls (15); its without_skill run took 45.804 seconds and used one call. The 32.038-second paired time difference is the largest observed. This is a single pair, and token metrics are unavailable.",
+    "eval_refs": [3],
+    "metrics": {"current_skill_seconds": 77.842, "without_skill_seconds": 45.804, "time_delta_seconds": 32.038, "current_skill_tool_calls": 15, "without_skill_tool_calls": 1}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Record no executor-flagged skill feedback",
+    "text": "The precomputed skill_feedback_rollup.by_impact_items contains no blocking, major, or minor items; its totals are zero for missing_from_skill, ambiguous_instructions, broken_references, and outdated_or_wrong. The rollup does list response-risk assumptions, but none are executor-flagged feedback items.",
+    "eval_refs": [],
+    "metrics": {"blocking": 0, "major": 0, "minor": 0, "missing_from_skill": 0, "ambiguous_instructions": 0, "broken_references": 0, "outdated_or_wrong": 0}
+  }
+]

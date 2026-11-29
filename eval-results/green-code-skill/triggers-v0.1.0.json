@@ -1,0 +1,83 @@
+{
+  "label": "v0.1.0",
+  "skillRevision": "cb8cfc9d8d4f93262e394f874e3919547f275c70",
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "copilotVersion": "1.0.106",
+  "shouldTrigger": {
+    "total": 7,
+    "triggered": 7
+  },
+  "shouldNotTrigger": {
+    "total": 4,
+    "triggered": 0
+  },
+  "cases": [
+    {
+      "source": "evals",
+      "id": 1,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "evals",
+      "id": 2,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "evals",
+      "id": 3,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "evals",
+      "id": 4,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "evals",
+      "id": 5,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "evals",
+      "id": 6,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "evals",
+      "id": 7,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "evals",
+      "id": 8,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers",
+      "id": null,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers",
+      "id": null,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers",
+      "id": null,
+      "should_trigger": false,
+      "triggered": false
+    }
+  ]
+}

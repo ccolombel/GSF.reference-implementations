@@ -1,0 +1,62 @@
+[
+  {
+    "run": "smoke-eval-4",
+    "scope": "single",
+    "arms": 2,
+    "evals": 1,
+    "totalTokens": 1979800,
+    "cachedInputTokens": 1794031,
+    "durationSeconds": 215.033,
+    "credits": 5.08
+  },
+  {
+    "run": "run-1 = trial-1 (original skill)",
+    "scope": "full",
+    "arms": 2,
+    "evals": 8,
+    "totalTokens": 5263875,
+    "cachedInputTokens": 4717480,
+    "durationSeconds": 1048.842,
+    "credits": 16.75
+  },
+  {
+    "run": "triggering-v0.1.0",
+    "scope": "triggering",
+    "arms": 1,
+    "evals": 11,
+    "totalTokens": 753000,
+    "cachedInputTokens": null,
+    "durationSeconds": null,
+    "credits": 3.28
+  },
+  {
+    "run": "trial-2 (original skill)",
+    "scope": "full",
+    "arms": 2,
+    "evals": 8,
+    "totalTokens": 5772694,
+    "cachedInputTokens": 5048702,
+    "durationSeconds": 1128.052,
+    "credits": 19.92
+  },
+  {
+    "run": "trial-3 (original skill)",
+    "scope": "full",
+    "arms": 2,
+    "evals": 8,
+    "totalTokens": 5619337,
+    "cachedInputTokens": 5054695,
+    "durationSeconds": 1082.813,
+    "credits": 17.53
+  },
+  {
+    "run": "triggering-hard (original description: v0.1.0 and v0.2.0)",
+    "scope": "triggering",
+    "arms": 1,
+    "evals": 36,
+    "totalTokens": 3026400,
+    "cachedInputTokens": null,
+    "durationSeconds": null,
+    "credits": 13.01
+  }
+]
