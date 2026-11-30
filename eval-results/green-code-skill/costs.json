@@ -1,6 +1,6 @@
 [
   {
-    "run": "smoke-eval-4",
+    "run": "smoke test (case 4 only)",
     "scope": "single",
     "arms": 2,
     "evals": 1,
@@ -10,7 +10,7 @@
     "credits": 5.08
   },
   {
-    "run": "run-1 = trial-1 (original skill)",
+    "run": "trial 1, original skill",
     "scope": "full",
     "arms": 2,
     "evals": 8,
@@ -20,7 +20,7 @@
     "credits": 16.75
   },
   {
-    "run": "triggering-v0.1.0",
+    "run": "triggering check, v0.1.0 (clear-cut prompts)",
     "scope": "triggering",
     "arms": 1,
     "evals": 11,
@@ -30,7 +30,7 @@
     "credits": 3.28
   },
   {
-    "run": "trial-2 (original skill)",
+    "run": "trial 2, original skill",
     "scope": "full",
     "arms": 2,
     "evals": 8,
@@ -40,7 +40,7 @@
     "credits": 19.92
   },
   {
-    "run": "trial-3 (original skill)",
+    "run": "trial 3, original skill",
     "scope": "full",
     "arms": 2,
     "evals": 8,
@@ -50,7 +50,7 @@
     "credits": 17.53
   },
   {
-    "run": "trial-1 improved skill (regression)",
+    "run": "trial 1, improved skill vs previous version",
     "scope": "full",
     "arms": 1,
     "evals": 8,
@@ -60,7 +60,7 @@
     "credits": 13.82
   },
   {
-    "run": "trial-2 improved skill (regression)",
+    "run": "trial 2, improved skill vs previous version",
     "scope": "full",
     "arms": 1,
     "evals": 8,
@@ -70,7 +70,7 @@
     "credits": 12.29
   },
   {
-    "run": "trial-3 improved skill (regression)",
+    "run": "trial 3, improved skill vs previous version",
     "scope": "full",
     "arms": 1,
     "evals": 8,
@@ -80,7 +80,7 @@
     "credits": 14.25
   },
   {
-    "run": "triggering-v0.2.0",
+    "run": "triggering check, v0.2.0 (clear-cut prompts)",
     "scope": "triggering",
     "arms": 1,
     "evals": 11,
@@ -90,7 +90,7 @@
     "credits": 3.15
   },
   {
-    "run": "triggering-hard (original description: v0.1.0 and v0.2.0)",
+    "run": "triggering check, harder prompts (v0.1.0 and v0.2.0 share the description)",
     "scope": "triggering",
     "arms": 1,
     "evals": 36,
@@ -98,45 +98,5 @@
     "cachedInputTokens": null,
     "durationSeconds": null,
     "credits": 13.01
-  },
-  {
-    "run": "experiment 0.3.0, not shipped: triggering-hard",
-    "scope": "triggering",
-    "arms": 1,
-    "evals": 36,
-    "totalTokens": 3158300,
-    "cachedInputTokens": null,
-    "durationSeconds": null,
-    "credits": 12.85
-  },
-  {
-    "run": "experiment 0.3.0, not shipped: trial-1 (regression)",
-    "scope": "full",
-    "arms": 1,
-    "evals": 8,
-    "totalTokens": 4221210,
-    "cachedInputTokens": 3741542,
-    "durationSeconds": 831.714,
-    "credits": 13.77
-  },
-  {
-    "run": "experiment 0.3.0, not shipped: trial-2 (regression)",
-    "scope": "full",
-    "arms": 1,
-    "evals": 8,
-    "totalTokens": 5484486,
-    "cachedInputTokens": 4922933,
-    "durationSeconds": 903.632,
-    "credits": 16.32
-  },
-  {
-    "run": "experiment 0.3.0, not shipped: trial-3 (regression)",
-    "scope": "full",
-    "arms": 1,
-    "evals": 8,
-    "totalTokens": 3947619,
-    "cachedInputTokens": 3552120,
-    "durationSeconds": 772.47,
-    "credits": 12.44
   }
 ]

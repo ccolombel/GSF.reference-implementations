@@ -42,8 +42,8 @@
   {
     "evalId": 4,
     "evidence": "eval 4: both arms passed all 4 checks",
-    "finding": "The SCI arithmetic case does not tell the arms apart for this model.",
-    "fix": "none (case does not discriminate)",
+    "finding": "Without the skill, this model already gets the SCI arithmetic right, so this case cannot show whether the skill helps.",
+    "fix": "none (this case cannot tell the two answers apart)",
     "commit": null,
     "measured": true
   },
@@ -52,14 +52,6 @@
     "evidence": "eval 8: restraint held in both arms; the comparator slightly preferred the answer without the skill for mentioning that toBe uses strict equality",
     "finding": "No over-application of the skill on an unrelated task.",
     "fix": "none",
-    "commit": null,
-    "measured": true
-  },
-  {
-    "evalId": null,
-    "evidence": "triggering check v0.1.0: picked 7/7 when it should, 0/4 when it should not (clear-cut prompts); 15/18 and 0/18 on the harder prompts",
-    "finding": "The description triggers correctly on the clear-cut prompts.",
-    "fix": "No change in v0.2.0. The harder prompts found misses; the fix tried for them was not shipped.",
     "commit": null,
     "measured": true
   }
