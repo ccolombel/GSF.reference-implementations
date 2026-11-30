@@ -120,6 +120,18 @@ export function embedJson(data) {
 }
 
 /** Problems that must block publishing: external resources or local user paths. */
+// Landing page for the per-trial reports, with a pointer to each report's Guide tab for readers new to evals.
+export function reportIndexHtml(trialCount) {
+  const items = Array.from({ length: trialCount }, (_, i) => `<li><a href="trial-${i + 1}/">Trial ${i + 1}</a></li>`).join('');
+  return '<!doctype html><meta charset="utf-8"><title>Eval reports</title>'
+    + '<style>body{font:1.05rem/1.6 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem}</style>'
+    + '<h1>skill-eval reports for green-code-skill</h1>'
+    + '<p>One report per independent trial. Each shows run 1 (original skill) and run 2 (improved skill).</p>'
+    + `<ul>${items}</ul>`
+    + '<p>New to evals? Each report has a <a href="trial-1/#guide">Guide</a> tab that explains what an eval is, how skill-eval works and how to read the report.</p>'
+    + '<p><a href="../">Back to the overview</a></p>';
+}
+
 export function checkPage(html) {
   const problems = [];
   if (/<script\b[^>]*\bsrc\s*=/i.test(html)) problems.push('external <script src>');
@@ -199,8 +211,7 @@ function main() {
     cpSync(file, join(o.out, 'report', `trial-${i + 1}`, 'index.html'));
   });
   if ((o.report ?? []).length) {
-    const items = o.report.map((_, i) => `<li><a href="trial-${i + 1}/">Trial ${i + 1}</a></li>`).join('');
-    writeFileSync(join(o.out, 'report', 'index.html'), `<!doctype html><meta charset="utf-8"><title>Eval reports</title><style>body{font:1.05rem/1.6 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem}</style><h1>skill-eval reports for green-code-skill</h1><p>One report per independent trial. Each shows run 1 (original skill) and run 2 (improved skill).</p><ul>${items}</ul><p><a href="../">Back to the overview</a></p>`);
+    writeFileSync(join(o.out, 'report', 'index.html'), reportIndexHtml(o.report.length));
   }
   if (data.screenshots.length) cpSync(o.screenshots, join(o.out, 'screenshots'), { recursive: true });
   if (o['hub-config']) cpSync(o['hub-config'], join(o.out, 'hub-config.yml'));

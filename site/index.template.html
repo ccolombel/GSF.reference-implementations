@@ -67,6 +67,7 @@
   .bar i { display: block; height: 0.85rem; border-radius: 999px; }
   .bar b { text-align: right; font-weight: 700; }
   .caveat { font-size: 0.9rem; line-height: 1.5; color: var(--muted); max-width: 46rem; }
+  tfoot td { font-weight: 700; border-top: 2px solid var(--grey-30); }
 
   /* The loop */
   .loop { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.75rem; margin: 1.5rem 0 0.5rem; }
@@ -99,12 +100,43 @@
   .meter i b { position: absolute; inset: 0 auto 0 0; border-radius: 999px; }
   .pass { color: var(--pass); font-weight: 700; } .fail { color: var(--fail); font-weight: 700; } .partial { color: var(--partial); font-weight: 700; }
   .scroll { overflow-x: auto; }
-  ol.roadmap { padding-left: 1.4rem; display: grid; gap: 1rem; max-width: 46rem; }
-  ol.roadmap li::marker { font-weight: 700; color: var(--blue); }
+  ol.timeline { list-style: none; margin: 1.2rem 0 0; padding: 0; max-width: 50rem; }
+  ol.timeline > li { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0 1.5rem; position: relative; padding-bottom: 1.4rem; }
+  ol.timeline > li::before { content: ""; position: absolute; left: calc(9.5rem + 0.7rem); top: 0.45rem; bottom: 0; border-left: 2px solid var(--rule); }
+  ol.timeline > li:last-child::before { display: none; }
+  ol.timeline > li::after { content: ""; position: absolute; left: calc(9.5rem + 0.7rem - 5px); top: 0.3rem; width: 12px; height: 12px; border-radius: 50%; background: var(--blue); }
+  ol.timeline > li:first-child::after { background: var(--green); }
+  ol.timeline .when { font-weight: 700; color: var(--navy); text-align: right; padding-right: 0.6rem; }
+  ol.timeline .what { padding-left: 1.4rem; }
+  ol.timeline .what p { margin: 0 0 0.7rem; }
+  @media (max-width: 640px) {
+    ol.timeline > li { grid-template-columns: 1fr; }
+    ol.timeline > li::before, ol.timeline > li::after { display: none; }
+    ol.timeline .when { text-align: left; padding: 0 0 0.3rem; }
+    ol.timeline .what { padding-left: 0; }
+  }
   ol.steps { line-height: 1.7; }
-  figure { margin: 1rem 0 1.5rem; }
-  figure img { max-width: 100%; border: 1px solid var(--rule); border-radius: 0.4rem; }
-  figcaption { font-size: 0.88rem; color: var(--muted); margin-top: 0.35rem; }
+  .walk { margin: 1.4rem 0 2.2rem; }
+  .walk-steps { display: flex; align-items: center; gap: 0; max-width: 46rem; }
+  .walk-step { appearance: none; font: inherit; color: var(--muted); background: none; border: 0; padding: 0.4rem 0; display: inline-flex; align-items: center; gap: 0.55rem; cursor: pointer; white-space: nowrap; }
+  .walk-step + .walk-step::before { content: ""; display: block; width: 3.2rem; height: 2px; background: var(--rule); margin: 0 0.9rem 0 0.9rem; }
+  .walk-n { width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: 0.92rem; border: 2px solid var(--rule); color: var(--muted); background: var(--page); }
+  .walk-t { font-weight: 500; }
+  .walk-step[aria-selected="true"] { color: var(--ink); }
+  .walk-step[aria-selected="true"] .walk-n { background: var(--blue); border-color: var(--blue); color: var(--white); }
+  .walk-step[aria-selected="true"] .walk-t { font-weight: 700; }
+  .walk-step:hover .walk-n { border-color: var(--blue); }
+  .walk-step:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 0.3rem; }
+  .walk-caption { margin: 0.8rem 0 0.9rem; max-width: 46rem; color: var(--ink); min-height: 3.2em; }
+  .walk-screen { background: var(--navy); border-radius: 0.8rem; padding: clamp(0.8rem, 2.5vw, 1.8rem); display: flex; justify-content: center; align-items: flex-start; min-height: 20rem; overflow: hidden; }
+  .walk-window { max-width: 100%; border-radius: 0.5rem; overflow: hidden; background: #181818; border: 1px solid #2b2b2b; box-shadow: 0 0.8rem 2.2rem rgba(0, 0, 0, 0.45); }
+  .walk-titlebar { padding: 0.45rem 1rem; background: #1f1f1f; border-bottom: 1px solid #2b2b2b; color: #cccccc; font-size: 0.8rem; text-align: center; }
+  .walk-screen a { display: block; max-width: 100%; }
+  .walk-screen img { display: block; max-width: 100%; height: auto; }
+  @media (max-width: 640px) {
+    .walk-steps { flex-direction: column; align-items: flex-start; }
+    .walk-step + .walk-step::before { display: none; }
+  }
   code { font-size: 0.9em; background: var(--blue-soft); padding: 0.05em 0.3em; border-radius: 0.25em; }
   footer { background: var(--navy); color: #c5d5f9; padding: 2rem 0 2.5rem; font-size: 0.92rem; line-height: 1.6; }
   footer a { color: var(--white); }
@@ -125,25 +157,25 @@
     <p class="byline">Prepared by Amadeus for the GSF Green Coding Skill roundtable, 2 December 2026</p>
     <a class="flag" href="https://github.com/ccolombel/GSF.reference-implementations/tree/demo/roundtable-2026-12">A proposal for GSF: built on a fork, changes not yet reviewed by GSF</a>
     <h1>How do you know a skill works, and what does knowing cost?</h1>
-    <p class="lede">We measured the GSF <a href="https://github.com/Green-Software-Foundation/reference-implementations/tree/main/tools/gsf/green-code-skill">green-code-skill</a> with and without the skill, fixed what the measurements showed, measured again, and shipped the results with the skill so that people can see its quality before installing it.</p>
+    <p class="lede">We measured the GSF <a href="https://github.com/Green-Software-Foundation/reference-implementations/tree/main/tools/gsf/green-code-skill">green-code-skill</a> (a set of instructions that AI coding assistants load for green software work) with and without it, fixed what the measurements showed, measured again, and shipped the results with the skill so that people can see its quality before installing it.</p>
     <div class="track" id="track" role="img"></div>
     <div class="actions" id="top-links"></div>
   </div>
 </header>
 <nav class="toc" aria-label="On this page"><div class="wrap"><ul>
-  <li><a href="#loop-h">The loop</a></li><li><a href="#exp-h">The experiment</a></li><li><a href="#cost-h">What it cost</a></li><li><a href="#ide-h">In the IDE</a></li><li><a href="#road-h">Next</a></li>
+  <li><a href="#loop-h">The loop</a></li><li><a href="#exp-h">The experiment</a></li><li><a href="#cost-h">What it cost</a></li><li><a href="#ide-h">In the IDE</a></li><li><a href="#road-h">Roadmap</a></li>
 </ul></div></nav>
 
 <main>
 <section aria-labelledby="loop-h"><div class="wrap">
   <h2 id="loop-h">The loop</h2>
-  <p class="prose">Select a stage to see what it does, what exists today, and what we show at the roundtable.</p>
+  <p class="prose">Select a stage to see what it does, what exists today, and what is a working prototype.</p>
   <div class="loop" id="loop" role="group" aria-label="Stages of the skill quality loop"></div>
   <p class="loop-note">Reports and their history feed back into the next round of authoring.</p>
   <div id="stage-panel" class="panel" hidden></div>
   <div class="legend" aria-label="Status legend">
     <span><span class="mark m-exists" aria-hidden="true"></span>exists today</span>
-    <span><span class="mark m-shown" aria-hidden="true"></span>shown on 2 December (prototype)</span>
+    <span><span class="mark m-shown" aria-hidden="true"></span>working prototype</span>
     <span><span class="mark m-next" aria-hidden="true"></span>next</span>
     <span><span class="mark m-later" aria-hidden="true"></span>later</span>
   </div>
@@ -162,22 +194,32 @@
 
 <section aria-labelledby="ide-h"><div class="wrap">
   <h2 id="ide-h">In the IDE</h2>
-  <p class="prose">The AI Primitives Hub extension lists the skill with its measured quality before you install it. The quality display is a prototype build, not yet in the published extension.</p>
+  <p class="prose">In the code editor (shown here: Visual Studio Code), the AI Primitives Hub extension lists the skill with its measured quality before you install it. The quality display is a prototype build, not yet in the published extension.</p>
   <div id="screenshots"></div>
   <h3>Try the collection yourself</h3>
   <ol class="steps" id="try-steps"></ol>
 </div></section>
 
 <section aria-labelledby="road-h"><div class="wrap">
-  <h2 id="road-h">Where this goes next</h2>
-  <p class="prose">Ordered by what depends on what, not by date.</p>
-  <ol class="roadmap">
-    <li><strong>Evals in CI for public repositories.</strong> A reusable workflow that runs on request (label or manual), never blocks a merge, posts one comment per pull request, keeps report history, and feeds the eval summary into each release. Open question: who pays for model calls on a public repository.</li>
-    <li><strong>Eval commands in the hub CLI.</strong> <code>eval generate</code>, <code>eval run</code> with chosen cases and a light mode, <code>eval report</code> and <code>eval summarize</code>, using the skill-eval collection distributed through the hub itself.</li>
-    <li><strong>Quality in the extension.</strong> The evals editor inside the hub extension, a page per primitive with its quality history, running one case from the editor, and the existing security score next to eval quality.</li>
-    <li><strong>Cheaper evaluations.</strong> Several chosen cases per run, a light mode sized by the measurements on this page, rerunning only the cases a change affects, and repeated trials only for releases.</li>
-    <li><strong>Beyond skills and output quality.</strong> Triggering checks built into skill-eval, evaluations for agents, prompts and instructions, and reporting each evaluation's own footprint with the SCI for AI approach.</li>
-    <li><strong>Upstream to GSF.</strong> A small pull request with the eval suite and the evidence-backed fixes, and a minimal hub overlay for distribution, if there is appetite.</li>
+  <h2 id="road-h">Roadmap</h2>
+  <p class="prose">Target dates, not commitments.</p>
+  <ol class="timeline">
+    <li><span class="when">December 2026</span><div class="what">
+      <p><strong>The working prototype on this page, on forks.</strong> The roundtable’s feedback sets the priorities.</p>
+    </div></li>
+    <li><span class="when">Q1 2027</span><div class="what">
+      <p><strong>In the published AI Primitives Hub.</strong> The quality badge and Quality section, <code>eval summarize</code> and <code>bundle build --eval-summary</code>.</p>
+      <p><strong>Evals in CI for public repositories.</strong> A reusable workflow based on the one used internally at Amadeus: it runs on request (label or manual), never blocks a merge, posts one comment per pull request, keeps report history, and feeds the eval summary into each release. Open question: who pays for model calls on a public repository.</p>
+    </div></li>
+    <li><span class="when">Q2 2027</span><div class="what">
+      <p><strong>Eval commands in the hub CLI.</strong> <code>eval generate</code>, <code>eval run</code> with chosen cases and a light mode, and <code>eval report</code>, using the skill-eval collection distributed through the hub itself. This needs a dedicated team.</p>
+      <p><strong>Quality in the extension.</strong> The evals editor inside the hub extension, a page per primitive with its quality history, running one case from the editor, and the existing security score next to eval quality.</p>
+      <p><strong>Cheaper evaluations.</strong> Several chosen cases per run, a light mode sized by the measurements on this page, rerunning only the cases a change affects, and repeated trials only for releases.</p>
+      <p><strong>Upstream to GSF.</strong> A small pull request with the eval suite and the evidence-backed fixes, and a minimal hub overlay for distribution, if there is appetite.</p>
+    </div></li>
+    <li><span class="when">H2 2027</span><div class="what">
+      <p><strong>Beyond skills and output quality.</strong> Triggering checks built into skill-eval, evaluations for agents, prompts and instructions, and reporting each evaluation’s own footprint with the SCI for AI approach.</p>
+    </div></li>
   </ol>
 </div></section>
 </main>
@@ -248,14 +290,14 @@
     var ticks = el('div', { class: 'ticks', 'aria-hidden': 'true' });
     [50, 60, 70, 80, 90, 100].forEach(function (v) { ticks.appendChild(el('span', { style: 'left:' + x(v / 100), text: v + '%' })); });
     track.appendChild(el('div', { class: 'axis' }, [el('span', {}), ticks]));
-    track.appendChild(el('p', { class: 'track-note', text: 'Bands show the lowest and highest trial. One model (' + (latest.models || []).join(', ') + '), LLM-graded.' }));
+    track.appendChild(el('p', { class: 'track-note', text: 'Bands show the lowest and highest trial. One AI model (' + (latest.models || []).join(', ') + ') wrote and graded all the answers.' }));
   })();
 
   // The loop.
   var STAGES = [
     { name: 'Author', short: 'Write the cases', text: 'Write the cases a skill must handle, with checks a reviewer can verify.', items: [
       ['exists', 'skill-eval-generator drafts cases from a skill’s own text; a human reviews them.'],
-      ['exists', 'An evals editor, as a standalone VS Code extension.'],
+      ['exists', 'An evals editor, as a standalone Visual Studio Code extension.'],
       ['next', 'The evals editor inside the AI Primitives Hub extension.']] },
     { name: 'Evaluate', short: 'With and without', text: 'Run every case with and without the skill, grade each answer against its checks, and compare the two answers blindly.', items: [
       ['exists', 'skill-eval on your machine, with any agent that can run sub-agents.'],
@@ -271,13 +313,13 @@
       ['next', 'A release workflow that does it on every release.']] },
     { name: 'Discover', short: 'Quality before install', text: 'See a skill’s quality, and how it changed between versions, before installing it.', items: [
       ['shown', 'A quality badge and a Quality section in the AI Primitives Hub extension.'],
-      ['exists', 'Installing the collection from a hub in VS Code.']] },
+      ['exists', 'Installing the collection from a hub in Visual Studio Code.']] },
     { name: 'Use', short: 'Where developers work', text: 'Use the skill in the coding agents developers already have.', items: [
       ['exists', 'GitHub Copilot, Claude Code, Cursor and others, through the hub.'],
       ['later', 'Quality for agents, prompts and instructions, not only skills.'],
       ['later', 'Each evaluation reports its own footprint with the SCI for AI approach.']] },
   ];
-  var LABEL = { exists: 'exists today', shown: 'shown on 2 December', next: 'next', later: 'later' };
+  var LABEL = { exists: 'exists today', shown: 'working prototype', next: 'next', later: 'later' };
   var loop = document.getElementById('loop');
   var panel = document.getElementById('stage-panel');
   STAGES.forEach(function (stage, i) {
@@ -307,17 +349,20 @@
     exp.appendChild(el('p', { class: 'headline' }, [sentence, el('span', { class: 'k-improved', text: pct(pr.withSkill) }),
       ' of the checks; without it, ', el('span', { class: 'k-without', text: pct(pr.withoutSkill) }), '.' +
       (history.length > 1 && first ? ' The first version of the skill met ' + pct(first.passRateWithSkill) + '.' : '')]));
-    var bars = el('div', { class: 'bars', role: 'img', 'aria-label': 'Pass rate per run, with and without the skill' });
+    var bars = el('div', { class: 'bars', role: 'img', 'aria-label': 'Share of checks met per skill version, and without the skill' + (latest.trials ? ', mean of ' + latest.trials.count + ' trials' : '') });
     history.forEach(function (h, i) {
       // Later runs reuse the first run's answers without the skill, so that bar is shown once.
-      [[i === 0 ? 'original skill' : 'improved skill', h.passRateWithSkill, i === 0 ? 'var(--original)' : 'var(--improved)'], ['without skill', i === 0 ? h.passRateWithoutSkill : null, 'var(--without)']].forEach(function (row) {
+      var version = h.skillVersion ? ' (v' + h.skillVersion + ')' : '';
+      [[(i === 0 ? 'Original skill' : 'Improved skill') + version, h.passRateWithSkill, i === 0 ? 'var(--original)' : 'var(--improved)'], ['Without the skill', i === 0 ? h.passRateWithoutSkill : null, 'var(--without)']].forEach(function (row) {
         if (typeof row[1] !== 'number') return;
-        bars.appendChild(el('div', { class: 'bar' }, [el('span', { text: 'Run ' + h.iteration + ', ' + row[0] }),
+        bars.appendChild(el('div', { class: 'bar' }, [el('span', { text: row[0] }),
           el('i', { style: 'width:' + Math.round(row[1] * 100) + '%;background:' + row[2] }), el('b', { text: pct(row[1]) })]));
       });
     });
     exp.appendChild(bars);
-    if (history.length > 1) exp.appendChild(el('p', { class: 'caveat', text: 'Later runs reuse the answers without the skill from run 1 instead of paying for them again.' }));
+    exp.appendChild(el('p', { class: 'prose', text: 'What the checks measure: green-coding practices the answers should show, such as not re-fetching every order on each run. ' +
+      'Meeting more of them does not by itself prove that the resulting software uses less energy; that would mean measuring the software itself, for example with the SCI.' }));
+    if (history.length > 1) exp.appendChild(el('p', { class: 'caveat', text: (latest.trials ? 'Mean of ' + latest.trials.count + ' trials. ' : '') + 'In each trial, the improved skill is compared with the answers without the skill made for the original skill; they were not paid for again.' }));
     if (data.trials) {
       var t = data.trials;
       exp.appendChild(el('h3', { text: 'Three independent trials' }));
@@ -329,11 +374,15 @@
     }
     var bc = latest.blindComparison;
     if (bc) {
-      exp.appendChild(el('p', { class: 'prose', text: 'In a blind side-by-side comparison against ' +
-        (bc.mode === 'regression' ? 'the previous version of the skill' : 'answers without the skill') + ', the judge preferred the skill’s answer in ' +
-        plural(bc.skillWins, 'case', 'cases') + ', the other answer in ' + bc.otherWins + ', with ' + plural(bc.ties, 'tie', 'ties') + '.' }));
+      var nCmp = bc.skillWins + bc.otherWins + bc.ties;
+      var how = latest.trials ? ' (' + plural(latest.evalsRun || 0, 'case', 'cases') + ' × ' + latest.trials.count + ' trials)' : '';
+      var mine = bc.mode === 'regression' ? 'the improved skill’s answer' : 'the answer with the skill';
+      var other = bc.mode === 'regression' ? 'the original skill’s answer' : 'the answer without it';
+      exp.appendChild(el('p', { class: 'prose', text: 'Over ' + plural(nCmp, 'blind comparison', 'blind comparisons') + how +
+        ', a judge model that did not know which answer was which preferred ' + mine + ' ' + plural(bc.skillWins, 'time', 'times') +
+        ' and ' + other + ' ' + plural(bc.otherWins, 'time', 'times') + (bc.ties ? ', with ' + plural(bc.ties, 'tie', 'ties') : '') + '.' }));
     }
-    exp.appendChild(el('p', { class: 'caveat', text: (data.trials ? 'One model (' : 'Single trial, one model (') + (latest.models || []).join(', ') + '), LLM-graded. ' +
+    exp.appendChild(el('p', { class: 'caveat', text: (data.trials ? '' : 'Single trial. ') + 'One AI model (' + (latest.models || []).join(', ') + ') wrote and graded all the answers; no person marked them. ' +
       (data.triggers.length ? 'Triggering is measured separately below, without a judge.' : 'Skill triggering is not measured.') }));
   }
   if (data.casesAcross.length) {
@@ -347,7 +396,7 @@
       el('tbody', {}, data.casesAcross.map(function (c) {
         return el('tr', {}, [el('td', { text: String(c.evalId) }), el('td', { text: c.name || '' }), el('td', { class: 'num' }, [cell(c.original, 'var(--original)')]), el('td', { class: 'num' }, [cell(c.improved, 'var(--improved)')]), el('td', { class: 'num' }, [cell(c.without, 'var(--without)')])]);
       }))])]));
-    exp.appendChild(el('p', { class: 'caveat', text: 'Checks met, added up over all trials. In trial 3 the judge marked a correct SCI answer (case 4) as wrong: judge noise is part of these numbers.' }));
+    exp.appendChild(el('p', { class: 'caveat', text: 'Checks met, added up over all trials. In trial 3 the grader model marked a correct SCI answer (case 4) as wrong: grading errors are part of these numbers.' }));
   } else if (data.cases.length) {
     exp.appendChild(el('h3', { text: 'Case by case' }));
     var rows = data.cases.map(function (c) {
@@ -358,7 +407,7 @@
     exp.appendChild(el('div', { class: 'scroll' }, [el('table', {}, [el('thead', {}, [el('tr', {}, ['#', 'Case', 'With skill', 'Without skill', 'Tells them apart?'].map(function (h) { return el('th', { text: h }); }))]), el('tbody', {}, rows)])]));
   }
   if (data.triggers.length) {
-    var EXPERIMENT = 'https://github.com/ccolombel/GSF.reference-implementations/tree/experiment/description-v0.3.0';
+    var EXPERIMENT = 'https://github.com/ccolombel/GSF.reference-implementations/blob/experiment/description-v0.3.0/eval-results/green-code-skill/experiment-0.3.0/README.md';
     var standard = data.triggers.filter(function (t) { return !t.set || t.set === 'standard'; });
     var hard = data.triggers.filter(function (t) { return t.set === 'hard'; });
     var triggerTable = function (rows, labelOf) {
@@ -368,15 +417,17 @@
         }))])]);
     };
     exp.appendChild(el('h3', { text: 'Is the skill picked when it should be?' }));
-    exp.appendChild(el('p', { class: 'prose', text: 'Each prompt ran in a fresh session with the skill available but not forced. The session log shows whether the agent loaded it, so no judge model is involved.' }));
+    exp.appendChild(el('p', { class: 'prose', text: 'Each prompt ran in a fresh session with the skill available but not forced. The session log shows whether the assistant loaded it, so no judge model is involved.' }));
     if (standard.length) {
       exp.appendChild(el('p', { class: 'prose' }, [el('strong', { text: 'Clear-cut prompts' }), ' (11 prompts, one run each): obvious requests and unrelated tasks.']));
       exp.appendChild(triggerTable(standard, function (t) { return t.label; }));
     }
     if (hard.length) {
-      exp.appendChild(el('p', { class: 'prose' }, [el('strong', { text: 'Harder prompts' }), ' (12 prompts, ' + hard[0].trials + ' runs each, with ' + (hard[0].competitors || []).length + ' other skills installed): requests that never mention green or carbon, and borderline tasks the skill says to ignore.']));
+      var nShould = Math.round(hard[0].shouldTrigger.total / hard[0].trials), nNot = Math.round(hard[0].shouldNotTrigger.total / hard[0].trials);
+      exp.appendChild(el('p', { class: 'prose' }, [el('strong', { text: 'Harder prompts' }), ' (' + nShould + ' that should use the skill and ' + nNot + ' that should not, each run ' + hard[0].trials +
+        ' times, with ' + (hard[0].competitors || []).length + ' other skills installed): requests that never mention green or carbon, and borderline tasks the skill says to ignore.']));
       exp.appendChild(triggerTable(hard, function () { return 'v0.1.0 and v0.2.0 (same description)'; }));
-      exp.appendChild(el('p', { class: 'prose' }, ['The misses were design questions about agents and LLM applications. A clearer description reached 18 of 18, but also engaged on plain frontend work, so it was not shipped (',
+      exp.appendChild(el('p', { class: 'prose' }, ['The misses were design questions about AI agents and chatbots. A clearer description reached 18 of 18, but also engaged on plain frontend work, so it was not shipped (',
         el('a', { href: EXPERIMENT, text: 'details' }), ').']));
     }
   }
@@ -402,22 +453,64 @@
           el('td', { class: 'num', text: String(c.arms) }), el('td', { class: 'num', text: String(c.evals) }),
           el('td', { class: 'num', text: tokens(c.totalTokens) + ' (' + tokens(c.cachedInputTokens) + ')' }),
           el('td', { class: 'num', text: duration(c.durationSeconds) }), el('td', { class: 'num', text: c.credits == null ? 'n/a' : String(c.credits) })]);
-      }))])]));
+      })),
+      el('tfoot', {}, [el('tr', {}, [el('td', { text: 'Total' }), el('td', {}), el('td', {}), el('td', {}),
+        el('td', { class: 'num', text: tokens(data.costs.reduce(function (n, c) { return n + (c.totalTokens || 0); }, 0)) }), el('td', {}),
+        el('td', { class: 'num', text: (Math.round(data.costs.reduce(function (n, c) { return n + (c.credits || 0); }, 0) * 100) / 100).toFixed(2) })])])])]));
+    cost.appendChild(el('p', { class: 'caveat', text: 'Credits are the usage unit GitHub Copilot CLI reports for model calls. Cached input is input the model had already read and could reuse, which costs less.' }));
     var rs = data.roleShares;
     if (rs) {
       var overhead = Math.round((rs.comparator + rs.analyzer + rs.orchestration) * 100);
-      cost.appendChild(el('p', { class: 'prose', text: overhead + '% of run 1’s tokens went to comparison, analysis and orchestration rather than running and grading the cases. That share is what a light mode could save.' }));
+      cost.appendChild(el('p', { class: 'prose', text: 'For the original skill in trial 1, ' + overhead + '% of the tokens went to comparing answers, analysing results and coordinating the run, rather than answering and grading the cases. That share is what a light mode could save.' }));
     }
   }
 
   // Screenshots and try-it steps.
   var shots = document.getElementById('screenshots');
-  var CAPTIONS = { 'card-badge.png': 'The quality badge on the marketplace card. Prototype.', 'quality-section.png': 'The Quality section in the bundle details. Prototype.', 'versions.png': 'Quality across versions. Prototype.' };
-  data.screenshots.forEach(function (f) {
-    shots.appendChild(el('figure', {}, [el('img', { src: 'screenshots/' + f, alt: CAPTIONS[f] || f, loading: 'lazy' }), el('figcaption', { text: CAPTIONS[f] || 'Prototype.' })]));
-  });
+  // A walkthrough: the screenshots are the three things a developer does, in order.
+  var WALK = [
+    { file: 'card-badge.png', title: 'Find it', text: 'The marketplace card shows the share of checks met without and with the skill, before you install anything.' },
+    { file: 'quality-section.png', title: 'Check its quality', text: 'Details, then Quality, answers three questions (does it help, is it used at the right time, is this version better) and says how it was measured.' },
+    { file: 'eval-cases.png', title: 'See what was tested', text: 'Open eval cases shows the requests and checks behind the numbers, in the evals editor (a separate extension for now).' }
+  ].filter(function (w) { return data.screenshots.indexOf(w.file) >= 0; });
+  if (WALK.length) {
+    var tabs = [];
+    var screen = el('div', { class: 'walk-screen', id: 'walk-panel', role: 'tabpanel' });
+    var caption = el('p', { class: 'walk-caption', 'aria-live': 'polite' });
+    var show = function (i, focus) {
+      tabs.forEach(function (t, j) {
+        t.setAttribute('aria-selected', String(i === j));
+        t.tabIndex = i === j ? 0 : -1;
+      });
+      screen.setAttribute('aria-labelledby', tabs[i].id);
+      var img = el('img', { src: 'screenshots/' + WALK[i].file, alt: WALK[i].title + ': ' + WALK[i].text });
+      // Screenshots are taken at 2x: show them at their real size, capped to the frame, linked to the full image.
+      img.addEventListener('load', function () { img.style.width = Math.round(img.naturalWidth / 2) + 'px'; });
+      screen.replaceChildren(el('div', { class: 'walk-window' }, [
+        el('div', { class: 'walk-titlebar', text: 'AI Primitives Hub in Visual Studio Code' }),
+        el('a', { href: 'screenshots/' + WALK[i].file, title: 'Open the full-size image' }, [img])
+      ]));
+      caption.textContent = WALK[i].text;
+      if (focus) tabs[i].focus();
+    };
+    var bar = el('div', { class: 'walk-steps', role: 'tablist', 'aria-label': 'Using eval quality in the IDE' }, WALK.map(function (w, i) {
+      var t = el('button', { type: 'button', role: 'tab', class: 'walk-step', id: 'walk-tab-' + (i + 1), 'aria-controls': 'walk-panel' },
+        [el('span', { class: 'walk-n', 'aria-hidden': 'true', text: String(i + 1) }), el('span', { class: 'walk-t', text: w.title })]);
+      t.addEventListener('click', function () { show(i, false); });
+      t.addEventListener('keydown', function (e) {
+        var k = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+        if (k) { e.preventDefault(); show((i + k + WALK.length) % WALK.length, true); }
+        else if (e.key === 'Home') { e.preventDefault(); show(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); show(WALK.length - 1, true); }
+      });
+      tabs.push(t);
+      return t;
+    }));
+    shots.appendChild(el('div', { class: 'walk' }, [bar, caption, screen]));
+    show(0, false);
+  }
   var steps = document.getElementById('try-steps');
-  steps.appendChild(el('li', {}, ['Install ', el('a', { href: 'https://marketplace.visualstudio.com/items?itemName=AmadeusITGroup.prompt-registry', text: 'AI Primitives Hub' }), ' from the VS Code Marketplace.']));
+  steps.appendChild(el('li', {}, ['Install ', el('a', { href: 'https://marketplace.visualstudio.com/items?itemName=AmadeusITGroup.prompt-registry', text: 'AI Primitives Hub for Visual Studio Code' }), ' from the Visual Studio Marketplace.']));
   if (data.hasHubConfig) {
     steps.appendChild(el('li', {}, ['In the extension, choose Import Hub, then GitHub Repository. Enter ', el('code', { text: 'ccolombel/GSF.reference-implementations' }), ' and the branch ', el('code', { text: 'demo-site' }), '.']));
   }

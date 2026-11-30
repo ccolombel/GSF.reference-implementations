@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { roleShares, perCaseTable, embedJson, checkPage } from './build-site.mjs';
+import { roleShares, perCaseTable, embedJson, checkPage, reportIndexHtml } from './build-site.mjs';
 
 test('roleShares splits tokens by role and derives orchestration', () => {
   const shares = roleShares({
@@ -127,4 +127,12 @@ test('embedFonts replaces font placeholders with woff2 data URIs', async () => {
   const out = embedFonts('a __FONT_REGULAR__ b __FONT_MEDIUM__ c __FONT_BOLD__', dir);
   assert.equal(out, `a data:font/woff2;base64,${Buffer.from('regular').toString('base64')} b data:font/woff2;base64,${Buffer.from('medium').toString('base64')} c data:font/woff2;base64,${Buffer.from('bold').toString('base64')}`);
   assert.ok(!embedFonts('x __FONT_REGULAR__', undefined).includes('__FONT_REGULAR__'));
+});
+
+test('reportIndexHtml lists one link per trial and points new readers to the Guide tab', () => {
+  const html = reportIndexHtml(3);
+  assert.equal((html.match(/<li><a href="trial-\d\/">Trial \d<\/a><\/li>/g) || []).length, 3);
+  assert.ok(html.includes('<a href="trial-1/#guide">Guide</a>'));
+  assert.ok(html.includes('New to evals?'));
+  assert.ok(html.includes('<a href="../">Back to the overview</a>'));
 });
