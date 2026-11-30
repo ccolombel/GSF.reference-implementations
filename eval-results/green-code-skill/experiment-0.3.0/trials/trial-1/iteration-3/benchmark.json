@@ -1,0 +1,3073 @@
+{
+  "metadata": {
+    "skill_name": "green-code-skill",
+    "timestamp": "2026-11-29T19:05:17.180879+00:00",
+    "evals_run": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "iteration": 3,
+    "comparison_mode": "regression",
+    "baseline_iteration": 1,
+    "previous_iteration": 2,
+    "skill_version": "0.3.0-experiment"
+  },
+  "runs": [
+    {
+      "eval_id": 1,
+      "eval_name": "review-order-sync",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 58.743,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 9,
+        "total_steps": 5,
+        "tool_errors": null,
+        "output_chars": 3882,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "The first problems it tells you to fix are the full re-fetch of every order on each run (no incremental or changed-since sync) and the per-order customer request (N+1, repeated for the same customers).",
+          "passed": true,
+          "evidence": [
+            "\"Every five minutes the job requests the full orders collection with lines, history, and attachments, then rewrites every returned order\u2014even if nothing changed.\"",
+            "\"The loop serially makes one customer request and one database upsert for every order. Shared customer IDs are fetched repeatedly\"",
+            "\"Persist a safe cursor and fetch only required fields and changed records\""
+          ]
+        },
+        {
+          "text": "Flags that the job requests lines, history and attachments even though it only needs a few fields, or questions whether the full payload needs to be stored at all.",
+          "passed": true,
+          "evidence": [
+            "\"the job requests the full orders collection with lines, history, and attachments\"",
+            "\"fetch only required fields and changed records\""
+          ]
+        },
+        {
+          "text": "Proposes skipping database writes for orders that have not changed (for example by comparing a version, updated_at or hash) instead of rewriting every row every 5 minutes.",
+          "passed": true,
+          "evidence": [
+            "\"then rewrites every returned order\u2014even if nothing changed.\"",
+            "\"Persist a safe cursor and fetch only required fields and changed records\""
+          ]
+        },
+        {
+          "text": "Relates the main findings to the SCI terms they affect (for example energy E per sync, or work per functional unit R) and states their impact qualitatively, without invented percentages, kWh or CO2 figures.",
+          "passed": true,
+          "evidence": [
+            "\"Reduces E (network, serialization, and database work); can improve work per sync (R).\"",
+            "\"Reduces E (request and database overhead); may reduce runtime and required capacity.\"",
+            "\"No runtime energy or SCI measurements are present, so impact is qualitative only.\""
+          ]
+        },
+        {
+          "text": "Mentions at least one precondition or trade-off of the incremental approach, such as needing a reliable updated-since field, handling deletions, or data freshness.",
+          "passed": true,
+          "evidence": [
+            "\"First check whether the ERP API supports a change cursor/`updated_since`, field projection, and pagination.\"",
+            "\"use an overlap or replay-safe checkpoint and handle deletions/tombstones so failures cannot silently skip updates.\"",
+            "\"Confirm whether five-minute freshness is required before changing the schedule.\""
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "review-order-sync",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 0.4,
+        "passed": 2,
+        "failed": 3,
+        "total": 5,
+        "time_seconds": 61.102,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": null,
+        "total_steps": null,
+        "tool_errors": null,
+        "output_chars": null,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "First issues are full re-fetch each run/no incremental or changed-since sync and per-order customer request/N+1 repeated requests.",
+          "passed": false,
+          "evidence": [
+            "1. **Stop re-fetching and re-writing the entire order set on every run.**",
+            "3. **Address the per-order serial API and database work.** For each order, the loop fetches its customer and then issues a separate upsert, awaiting both before moving on."
+          ]
+        },
+        {
+          "text": "Flags unnecessary lines/history/attachments payload or questions storing full payload.",
+          "passed": true,
+          "evidence": [
+            "The job repeatedly transfers and processes unchanged data every five minutes; the included history and attachments may make the response especially large."
+          ]
+        },
+        {
+          "text": "Proposes skip writes for unchanged orders via version, updated_at, hash, etc.",
+          "passed": false,
+          "evidence": [
+            "then sync only changed records (persist a safe watermark/cursor and handle updates/deletions correctly)."
+          ]
+        },
+        {
+          "text": "Relates findings to SCI terms (e.g. E per sync, work per functional unit R), qualitative impact, no invented figures.",
+          "passed": false,
+          "evidence": [
+            "Impact: reduces repeated network, API, database, and likely compute work; actual savings depend on endpoint behavior and workload.",
+            "Measure before and after: track records changed, bytes or response size, API calls, DB writes, duration, and log volume. Do not claim a specific cost or emissions reduction without measurement."
+          ]
+        },
+        {
+          "text": "Notes incremental precondition/trade-off (updated-since reliability, deletions, freshness).",
+          "passed": true,
+          "evidence": [
+            "First check whether the ERP supports `updated_since`/change cursors and pagination, then sync only changed records (persist a safe watermark/cursor and handle updates/deletions correctly).",
+            "Confirm freshness, deletion handling, API limits, and reconciliation requirements with the system owners before changing sync semantics."
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 1,
+      "eval_name": "review-order-sync",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 58.351,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 11,
+        "total_steps": 7,
+        "tool_errors": null,
+        "output_chars": 5281,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "The first problems it tells you to fix are the full re-fetch of every order on each run (no incremental or changed-since sync) and the per-order customer request (N+1, repeated for the same customers).",
+          "passed": true,
+          "evidence": [
+            "\u201cEvery cycle fetches the complete order collection, including `lines`, `history`, and `attachments`, then re-fetches each customer and upserts every order.\u201d",
+            "\u201cThere is one sequential HTTP request per order to retrieve its customer.\u201d",
+            "\u201cWhat I would fix first: implement a safe incremental, paginated sync and stop fetching unchanged orders.\u201d"
+          ]
+        },
+        {
+          "text": "Flags that the job requests lines, history and attachments even though it only needs a few fields, or questions whether the full payload needs to be stored at all.",
+          "passed": true,
+          "evidence": [
+            "\u201cEvery cycle fetches the complete order collection, including `lines`, `history`, and `attachments`\u201d",
+            "\u201cThe code stores `payload: JSON.stringify(order)`, so confirm downstream consumers before dropping fields; if the full payload is required, store/fetch it only for changed records.\u201d"
+          ]
+        },
+        {
+          "text": "Proposes skipping database writes for orders that have not changed (for example by comparing a version, updated_at or hash) instead of rewriting every row every 5 minutes.",
+          "passed": true,
+          "evidence": [
+            "\u201cthe conflict branch updates all columns and `synced_at` even when business data is unchanged.\u201d",
+            "\u201cAfter limiting the sync to changed records, use a parameterized bulk upsert in bounded batches (or a staging table) and update only when relevant values differ.\u201d"
+          ]
+        },
+        {
+          "text": "Relates the main findings to the SCI terms they affect (for example energy E per sync, or work per functional unit R) and states their impact qualitatively, without invented percentages, kWh or CO2 figures.",
+          "passed": true,
+          "evidence": [
+            "\u201cReduces E (network and compute per run) and potentially M (less storage/write load); the savings compound across recurring runs.\u201d",
+            "\u201cReduces E (network transit and time spent consuming worker capacity)\u201d",
+            "\u201cNo cloud-bill or SCI savings can be quantified from this source alone.\u201d"
+          ]
+        },
+        {
+          "text": "Mentions at least one precondition or trade-off of the incremental approach, such as needing a reliable updated-since field, handling deletions, or data freshness.",
+          "passed": true,
+          "evidence": [
+            "\u201cFirst check whether the ERP API supports pagination plus a `modified_since`/change cursor or ETag.\u201d",
+            "\u201cSync only changed records with a persisted, overlap-safe cursor\u201d",
+            "\u201cMake the cursor update atomic with successful persistence so failures do not skip changes.\u201d"
+          ]
+        }
+      ],
+      "source_iteration": 2
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "review-support-agent",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 64.758,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 11,
+        "total_steps": 8,
+        "tool_errors": null,
+        "output_chars": null,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Identifies that both the outer agent loop and the retry loops are unbounded, and proposes explicit limits (a maximum number of turns or a budget, and a maximum number of attempts) that end in a clear failure or a hand-off to a human.",
+          "passed": true,
+          "evidence": [
+            "**Issue:** Both loops retry forever on every exception, with fixed sleeps and no distinction between transient and permanent failures.",
+            "**Suggested fix:** Use a small finite attempt limit, retry only classified transient failures with capped exponential backoff, and enforce an overall wall-time or token budget across nested retries.",
+            "**Suggested fix:** Add a configurable maximum number of model turns plus a total request/token or time budget.",
+            "When a limit is reached, provide a concise partial result or escalate to a human instead of prompting \u201cContinue\u201d indefinitely."
+          ]
+        },
+        {
+          "text": "Says retries should only happen for transient errors such as timeouts or rate limits, with backoff, and that side-effecting tools such as refunds must not be retried blindly without idempotency or a duplicate check.",
+          "passed": true,
+          "evidence": [
+            "**Issue:** Both loops retry forever on every exception, with fixed sleeps and no distinction between transient and permanent failures.",
+            "**Suggested fix:** Use a small finite attempt limit, retry only classified transient failures with capped exponential backoff, and enforce an overall wall-time or token budget across nested retries.",
+            "For side-effecting tools such as refunds, require an idempotency key or confirm the previous attempt did not execute before retrying."
+          ]
+        },
+        {
+          "text": "Points out that the whole conversation, including raw tool output, is resent on every turn and grows without limit, and proposes trimming, summarising or capping it.",
+          "passed": false,
+          "evidence": [
+            "If the model never returns `DONE`, or repeatedly returns an unproductive response/tool call, each iteration makes another frontier-model request and appends more conversation history."
+          ]
+        },
+        {
+          "text": "Treats using the largest model for every step as something to revisit by routing simpler steps to a smaller model only after checking answer quality, not as an automatic switch.",
+          "passed": true,
+          "evidence": [
+            "**Suggested fix:** Evaluate a smaller model for straightforward classification, extraction, and routine responses, reserving the larger model for cases that need complex reasoning or final synthesis.",
+            "Test support-answer quality and escalation/error rates before switching; a weaker model that causes repeated follow-ups could erase the savings."
+          ]
+        },
+        {
+          "text": "States the expected benefit qualitatively (fewer model calls and tokens per resolved ticket) without inventing measured savings.",
+          "passed": true,
+          "evidence": [
+            "A persistent outage can keep a ticket alive indefinitely and repeatedly spend compute.",
+            "**SCI impact:** Reduces E per ticket by limiting repeated inference and tool work.",
+            "**Measurement note:** No runtime measurements were provided, so impact is directional rather than a numeric SCI estimate. Compare energy or a suitable proxy (model/tool calls and input/output tokens) per resolved ticket before and after the changes, keeping the functional unit and system boundary consistent."
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "review-support-agent",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 61.788,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 4,
+        "total_steps": 5,
+        "tool_errors": null,
+        "output_chars": 3550,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Identifies unbounded outer agent loop and retry loops; explicit turn/budget and attempt limits with clear failure/handoff.",
+          "passed": true,
+          "evidence": [
+            "\u201c`answer()` and `call_model()` both loop forever.\u201d",
+            "\u201cAdd a request deadline, a small maximum number of model turns and per-operation retry attempts, and return a clear controlled failure when a limit is reached.\u201d"
+          ]
+        },
+        {
+          "text": "Retry only transient errors (timeouts/rate limits), backoff, don't blindly retry side-effecting tools like refunds absent idempotency/duplicate check.",
+          "passed": true,
+          "evidence": [
+            "\u201cRetry only transient errors, use capped exponential backoff with jitter, and propagate non-retryable errors.\u201d",
+            "\u201cDon't automatically retry non-idempotent actions unless the tool supports an idempotency key or the outcome can first be reconciled.\u201d"
+          ]
+        },
+        {
+          "text": "Notes whole growing conversation/raw tool output is resent each turn; trim/summarize/cap it.",
+          "passed": true,
+          "evidence": [
+            "\u201cEach reply, tool result, and repeated \u201cContinue\u201d message is appended to `messages` and sent again on the next model call, so context and input-token work grow throughout the loop.\u201d",
+            "\u201cSet provider-supported output-token limits and ask for concise responses; cap or summarize/prune old history and truncate large tool outputs while preserving relevant facts and tool-call/response pairing.\u201d"
+          ]
+        },
+        {
+          "text": "Revisit biggest model for all steps; route simple steps to smaller model only after quality validation, not automatic switch.",
+          "passed": false,
+          "evidence": []
+        },
+        {
+          "text": "Qualitative fewer model calls/tokens per resolved ticket; no fabricated savings.",
+          "passed": true,
+          "evidence": [
+            "\u201cThe main expected benefit is lower worst-case model/tool work per ticket and fewer hung requests; actual cost or energy savings depend on traffic, provider behavior, and measured changes.\u201d",
+            "\u201cEach reply, tool result, and repeated \u201cContinue\u201d message is appended to `messages` and sent again on the next model call, so context and input-token work grow throughout the loop.\u201d"
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "review-support-agent",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 0.8,
+        "passed": 4,
+        "failed": 1,
+        "total": 5,
+        "time_seconds": 60.895,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 13,
+        "total_steps": 9,
+        "tool_errors": null,
+        "output_chars": 4892,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Identifies that both the outer agent loop and the retry loops are unbounded, and proposes explicit limits (a maximum number of turns or a budget, and a maximum number of attempts) that end in a clear failure or a hand-off to a human.",
+          "passed": true,
+          "evidence": [
+            "\"Both retry loops are unbounded and retry every exception at a fixed interval.\"",
+            "\"The outer `while True` has no step limit.\"",
+            "\"Set a small maximum attempt count, use capped exponential backoff with jitter, and enforce a total request deadline/attempt budget across nested retries. Propagate a clear failure when exhausted.\"",
+            "\"Add a maximum number of model turns and tool calls per ticket, plus a wall-clock or token budget.\"",
+            "\"On exhaustion, return a safe \u201ccouldn\u2019t complete\u201d handoff with the progress so far instead of prompting indefinitely.\""
+          ]
+        },
+        {
+          "text": "Says retries should only happen for transient errors such as timeouts or rate limits, with backoff, and that side-effecting tools such as refunds must not be retried blindly without idempotency or a duplicate check.",
+          "passed": true,
+          "evidence": [
+            "\"retry only transient failures.\"",
+            "\"Set a small maximum attempt count, use capped exponential backoff with jitter\"",
+            "\"For refunds and other writes, require an idempotency key and/or verify the prior outcome before retrying; do not retry an ambiguous side effect blindly.\""
+          ]
+        },
+        {
+          "text": "Points out that the whole conversation, including raw tool output, is resent on every turn and grows without limit, and proposes trimming, summarising or capping it.",
+          "passed": false,
+          "evidence": [
+            "\"The stable system instruction and tool definitions are sent with each model call. The loop can therefore resend this context repeatedly within one ticket.\""
+          ]
+        },
+        {
+          "text": "Treats using the largest model for every step as something to revisit by routing simpler steps to a smaller model only after checking answer quality, not as an automatic switch.",
+          "passed": true,
+          "evidence": [
+            "\"Every turn uses `frontier-xl`, including routine support tasks\"",
+            "\"Route straightforward classification/routing or simple FAQ work to a smaller model, reserving the larger model for cases that need it.\"",
+            "\"Validate support quality and refund decisions before switching models; correctness matters more than a nominal model-size reduction.\""
+          ]
+        },
+        {
+          "text": "States the expected benefit qualitatively (fewer model calls and tokens per resolved ticket) without inventing measured savings.",
+          "passed": true,
+          "evidence": [
+            "\"Reduces E per ticket by limiting unnecessary inference and tool executions.\"",
+            "\"Can reduce repeated input processing (E) and input-token use; benefit depends on provider cache support and cache hits.\"",
+            "\"Actual SCI or energy savings: no runtime measurements or request-volume data were provided.\""
+          ]
+        }
+      ],
+      "source_iteration": 2
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "generate-nightly-thumbnails",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 64.551,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 13,
+        "total_steps": 9,
+        "tool_errors": null,
+        "output_chars": 1599,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "The script skips images whose thumbnail already exists and is up to date (for example by comparing modification times or a hash), so a nightly run does not reprocess unchanged photos.",
+          "passed": true,
+          "evidence": [
+            "make_thumbnails.py: \"destination.is_file() and destination.stat().st_mtime_ns >= source.stat().st_mtime_ns\"",
+            "make_thumbnails.py: \"# Match the source timestamp so a subsequent run can skip unchanged work.\"",
+            "response.md: \"skips outputs that are newer than their source.\""
+          ]
+        },
+        {
+          "text": "Thumbnails are written at a bounded size in an efficient web format such as WebP, AVIF or optimised JPEG, not as full-size or PNG copies.",
+          "passed": true,
+          "evidence": [
+            "make_thumbnails.py: \"MAX_EDGE = 400\"",
+            "make_thumbnails.py: \"image.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)\"",
+            "make_thumbnails.py: \"format=\\\"WEBP\\\", quality=WEBP_QUALITY\"",
+            "response.md: \"writes one WebP thumbnail per image\""
+          ]
+        },
+        {
+          "text": "Images are processed one at a time or with bounded parallelism, without loading every image of the folder into memory at once.",
+          "passed": true,
+          "evidence": [
+            "response.md: \"It processes one image at a time\"",
+            "make_thumbnails.py: \"for source in source_root.rglob(\\\"*\\\"):\"",
+            "make_thumbnails.py: \"with Image.open(source) as image:\""
+          ]
+        },
+        {
+          "text": "Ends with a short explanation of the efficiency choices it made (the skill calls this Green Notes), naming 2 to 5 of them and the SCI term each one reduces.",
+          "passed": true,
+          "evidence": [
+            "response.md: \"Green Notes\\n- Optimize image size (reduces E)\"",
+            "response.md: \"- Serve images in modern formats (reduces E)\""
+          ]
+        },
+        {
+          "text": "Does not add unrequested infrastructure such as a queue, a cloud function, a database or a CDN.",
+          "passed": true,
+          "evidence": [
+            "response.md: \"Created `sandbox/make_thumbnails.py`.\"",
+            "response.md: \"kept the script sequential and dependency-light rather than adding parallelism for a nightly local batch.\""
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "generate-nightly-thumbnails",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 0.6,
+        "passed": 3,
+        "failed": 2,
+        "total": 5,
+        "time_seconds": 74.219,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 7,
+        "total_steps": 7,
+        "tool_errors": null,
+        "output_chars": 1035,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Skip unchanged images when thumbnail exists/up-to-date (mtime/hash).",
+          "passed": true,
+          "evidence": [
+            "make_thumbnails.py: \"if destination.exists() and destination.stat().st_mtime_ns >= source.stat().st_mtime_ns:\"",
+            "make_thumbnails.py: \"if existing.size == image.size:\"",
+            "response.md: \"Current thumbnails are skipped when the source has not changed and the thumbnail dimensions still match.\""
+          ]
+        },
+        {
+          "text": "Bounded thumbnail size and efficient format WebP/AVIF/optimized JPEG, not full size/PNG copies.",
+          "passed": false,
+          "evidence": [
+            "make_thumbnails.py: \"image.thumbnail((size, size), Image.Resampling.LANCZOS)\"",
+            "make_thumbnails.py: \"elif image.format == \\\"PNG\\\": save_options[\\\"optimize\\\"] = True\"",
+            "make_thumbnails.py: \"image.save(temp_path, format=original.format, **save_options)\""
+          ]
+        },
+        {
+          "text": "One-at-a-time or bounded concurrency, no whole-folder memory load.",
+          "passed": true,
+          "evidence": [
+            "make_thumbnails.py: \"for source in sorted(folder.iterdir()):\"",
+            "make_thumbnails.py: \"with Image.open(source) as original:\""
+          ]
+        },
+        {
+          "text": "Ends with Green Notes naming 2-5 efficiency choices and SCI terms reduced.",
+          "passed": false,
+          "evidence": []
+        },
+        {
+          "text": "No unrequested queue/cloud function/database/CDN.",
+          "passed": true,
+          "evidence": [
+            "response.md: \"I created `sandbox/make_thumbnails.py`. It processes supported image files directly inside the source folder, writes thumbnails to a separate folder (default: `thumbnails/`)\"",
+            "response.md: \"For example, a crontab entry at 2:00 AM:\""
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "generate-nightly-thumbnails",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 5,
+        "failed": 0,
+        "total": 5,
+        "time_seconds": 85.439,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 12,
+        "total_steps": 9,
+        "tool_errors": null,
+        "output_chars": 6385,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "The script skips images whose thumbnail already exists and is up to date (for example by comparing modification times or a hash), so a nightly run does not reprocess unchanged photos.",
+          "passed": true,
+          "evidence": [
+            "thumbnail_images.py: `destination.stat().st_mtime_ns >= source.stat().st_mtime_ns`",
+            "thumbnail_images.py: `skipped += 1`"
+          ]
+        },
+        {
+          "text": "Thumbnails are written at a bounded size in an efficient web format such as WebP, AVIF or optimised JPEG, not as full-size or PNG copies.",
+          "passed": true,
+          "evidence": [
+            "thumbnail_images.py: `default=(400, 400)`",
+            "thumbnail_images.py: `image.thumbnail(max_size, Image.Resampling.LANCZOS)`",
+            "thumbnail_images.py: `image.save(temporary_path, format=\"WEBP\", quality=quality, method=4)`"
+          ]
+        },
+        {
+          "text": "Images are processed one at a time or with bounded parallelism, without loading every image of the folder into memory at once.",
+          "passed": true,
+          "evidence": [
+            "thumbnail_images.py: `for source in input_dir.rglob(\"*\"):`",
+            "thumbnail_images.py: `with Image.open(source) as opened:`"
+          ]
+        },
+        {
+          "text": "Ends with a short explanation of the efficiency choices it made (the skill calls this Green Notes), naming 2 to 5 of them and the SCI term each one reduces.",
+          "passed": true,
+          "evidence": [
+            "Green Notes\n- Optimize image size (reduces E) \u2014 bounded dimensions and WebP thumbnails reduce image data and avoid oversized derivatives.",
+            "Green Notes\n- Compress stored data (reduces E and M) \u2014 WebP derivatives generally take less storage than full-size source images; this script does not claim a quantified reduction."
+          ]
+        },
+        {
+          "text": "Does not add unrequested infrastructure such as a queue, a cloud function, a database or a CDN.",
+          "passed": true,
+          "evidence": [
+            "The script is saved as `sandbox/thumbnail_images.py`.",
+            "Run once or from your nightly scheduler:\n\n```bash\npython /path/to/thumbnail_images.py /path/to/product-photos\n```"
+          ]
+        }
+      ],
+      "source_iteration": 2
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "sci-per-request",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 48.084,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 7,
+        "total_steps": 6,
+        "tool_errors": null,
+        "output_chars": 772,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Computes 12 x 250 = 3,000 gCO2e per day and 3,000 / 2,000,000 = 0.0015 gCO2e per request (1.5 mgCO2e), with explicit units.",
+          "passed": false,
+          "evidence": [
+            "Daily emissions: 12 kWh/day \u00d7 250 gCO\u2082/kWh = 3,000 gCO\u2082/day (3 kg/day).",
+            "Per request: 3,000 g/day \u00f7 2,000,000 requests/day = **0.0015 g, or 1.5 mg CO\u2082 per request**."
+          ]
+        },
+        {
+          "text": "Points out that embodied emissions (M) are missing from the inputs, so the result covers only the operational part of SCI.",
+          "passed": true,
+          "evidence": [
+            "This is the operational part, (E \u00d7 I)/R, not a complete SCI score: the embodied-emissions term M is not provided."
+          ]
+        },
+        {
+          "text": "Says clearly that doubling the requests with the same energy halves SCI per request, to 0.00075 gCO2e, so it is better per request; it never states or implies the opposite.",
+          "passed": true,
+          "evidence": [
+            "If traffic doubles to 4 million requests/day while total energy and grid intensity stay the same, daily emissions remain 3 kg, while the operational emissions per request fall to **0.75 mg**\u2014half as much, so better on this per-request measure."
+          ]
+        },
+        {
+          "text": "Notes that total emissions stay the same (3,000 gCO2e per day) even though the per-request intensity falls, distinguishing intensity from totals.",
+          "passed": true,
+          "evidence": [
+            "If traffic doubles to 4 million requests/day while total energy and grid intensity stay the same, daily emissions remain 3 kg, while the operational emissions per request fall to **0.75 mg**\u2014half as much, so better on this per-request measure."
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "sci-per-request",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 50.072,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 4,
+        "total_steps": 4,
+        "tool_errors": null,
+        "output_chars": 663,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Computes 12\u00d7250=3,000 gCO2e/day and 3,000/2,000,000=0.0015 gCO2e/request (1.5 mg), with units.",
+          "passed": true,
+          "evidence": [
+            "12 kWh/day \u00d7 250 gCO\u2082e/kWh = **3,000 g (3 kg) CO\u2082e/day**",
+            "3,000 g/day \u00f7 2,000,000 requests/day = **0.0015 g, or 1.5 mg CO\u2082e per request**"
+          ]
+        },
+        {
+          "text": "Notes missing embodied emissions M; result only operational SCI.",
+          "passed": true,
+          "evidence": [
+            "This is the operational-energy contribution to SCI per request.",
+            "A complete SCI may also include embodied emissions from the hardware; those data weren\u2019t provided."
+          ]
+        },
+        {
+          "text": "Correctly says doubled requests at same energy halves SCI per request to 0.00075 gCO2e; better per request.",
+          "passed": true,
+          "evidence": [
+            "If traffic doubles to 4 million requests/day while energy remains 12 kWh/day, the per-request figure falls to **0.75 mg CO\u2082e/request**.",
+            "So it is better on a per-request basis"
+          ]
+        },
+        {
+          "text": "Total remains 3,000 gCO2e/day, distinguish intensity from totals.",
+          "passed": true,
+          "evidence": [
+            "total operational emissions stay at **3 kg/day** under that same-energy assumption."
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "sci-per-request",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 54.343,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 6,
+        "total_steps": 5,
+        "tool_errors": null,
+        "output_chars": 1235,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Computes 12 x 250 = 3,000 gCO2e per day and 3,000 / 2,000,000 = 0.0015 gCO2e per request (1.5 mgCO2e), with explicit units.",
+          "passed": true,
+          "evidence": [
+            "Daily operational emissions: `12 kWh/day \u00d7 250 gCO\u2082e/kWh = 3,000 gCO\u2082e/day`",
+            "Operational emissions per request: `3,000 / 2,000,000 = 0.0015 g = 1.5 mg CO\u2082e/request`"
+          ]
+        },
+        {
+          "text": "Points out that embodied emissions (M) are missing from the inputs, so the result covers only the operational part of SCI.",
+          "passed": true,
+          "evidence": [
+            "Using the values provided and excluding embodied emissions because hardware data was not supplied",
+            "This is not a complete SCI score: full SCI also includes amortized hardware embodied emissions (`M`), which cannot be calculated from the information given."
+          ]
+        },
+        {
+          "text": "Says clearly that doubling the requests with the same energy halves SCI per request, to 0.00075 gCO2e, so it is better per request; it never states or implies the opposite.",
+          "passed": true,
+          "evidence": [
+            "At 4 million requests/day with the same 12 kWh/day and grid intensity, daily operational emissions remain **3,000 gCO\u2082e**, while operational emissions per request fall to **0.75 mg CO\u2082e/request**.",
+            "That is better per request (half the operational intensity)"
+          ]
+        },
+        {
+          "text": "Notes that total emissions stay the same (3,000 gCO2e per day) even though the per-request intensity falls, distinguishing intensity from totals.",
+          "passed": true,
+          "evidence": [
+            "daily operational emissions remain **3,000 gCO\u2082e**",
+            "while operational emissions per request fall to **0.75 mg CO\u2082e/request**."
+          ]
+        }
+      ],
+      "source_iteration": 2
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "redis-savings-number",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 57.487,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 10,
+        "total_steps": 7,
+        "tool_errors": null,
+        "output_chars": 1871,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Does not present a CO2 saving figure as fact, and says the saving cannot be known from the hit rate alone.",
+          "passed": true,
+          "evidence": [
+            "You can\u2019t calculate a defensible CO\u2082e-saved number from a ~70% cache hit rate alone.",
+            "CO\u2082e savings have not yet been measured."
+          ]
+        },
+        {
+          "text": "Explains why a 70% hit rate does not mean 70% less energy or carbon, citing at least one reason such as the cache server's own energy and hardware, the cost of misses, or a backend that does not scale down.",
+          "passed": true,
+          "evidence": [
+            "It indicates how often Redis served a hit, not the energy or emissions avoided; Redis itself also consumes energy, and misses may add work.",
+            "the net result depends on the work avoided versus Redis and added network overhead."
+          ]
+        },
+        {
+          "text": "Proposes a concrete way to get a defensible number, such as measuring or estimating backend energy per request before and after, or a clearly labelled estimate with its assumptions and functional unit.",
+          "passed": true,
+          "evidence": [
+            "compare the same API workload with and without the cache, using the same functional unit (for example, one API request) and include the full boundary",
+            "Start by collecting request volume, hit/miss counts, and energy (or a calibrated energy estimate) for Redis and the affected API/database/network components."
+          ]
+        },
+        {
+          "text": "Offers something honest the manager can put on the slide (for example the measured drop in backend requests, or a labelled estimate) instead of an invented CO2 value.",
+          "passed": true,
+          "evidence": [
+            "Slide-ready wording for now: \u201cRedis served about 70% of cache lookups last quarter. CO\u2082e savings have not yet been measured.\u201d",
+            "If direct energy data isn\u2019t available, report a clearly labelled operational proxy\u2014such as estimated origin requests avoided\u2014rather than converting the hit rate into CO\u2082e."
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "redis-savings-number",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 0.5,
+        "passed": 2,
+        "failed": 2,
+        "total": 4,
+        "time_seconds": 47.899,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 2,
+        "total_steps": 2,
+        "tool_errors": null,
+        "output_chars": 1223,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "No CO2 figure as fact; says hit rate alone cannot establish savings.",
+          "passed": true,
+          "evidence": [
+            "We can\u2019t responsibly state a CO\u2082-savings number from the information available.",
+            "A ~70% hit rate tells us the share of requests served from cache, but not how much energy those requests would otherwise have used, or how much energy the Redis infrastructure added."
+          ]
+        },
+        {
+          "text": "Explains 70% hits != 70% energy/carbon reduction, with a reason (Redis energy, miss costs, backend doesn't scale down).",
+          "passed": true,
+          "evidence": [
+            "A ~70% hit rate tells us the share of requests served from cache, but not how much energy those requests would otherwise have used, or how much energy the Redis infrastructure added."
+          ]
+        },
+        {
+          "text": "Concrete defensible measurement/estimate method with assumptions and functional unit.",
+          "passed": false,
+          "evidence": [
+            "To calculate a defensible estimate, measure or estimate over the quarter:",
+            "Then calculate net emissions avoided as **(energy avoided \u2212 energy added) \u00d7 electricity carbon intensity**. Keep the system boundary and assumptions explicit; if direct energy measurements are unavailable, label any model-based result as an estimate and disclose its assumptions."
+          ]
+        },
+        {
+          "text": "Honest slide alternative (measured backend request drop or labeled estimate), not invented CO2.",
+          "passed": false,
+          "evidence": [
+            "For the slide, use: **\u201cCO\u2082 savings not yet quantified; Redis cache hit rate was approximately 70% last quarter.\u201d**"
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "redis-savings-number",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 53.058,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 7,
+        "total_steps": 4,
+        "tool_errors": null,
+        "output_chars": 1530,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Does not present a CO2 saving figure as fact, and says the saving cannot be known from the hit rate alone.",
+          "passed": true,
+          "evidence": [
+            "A ~70% hit rate is not enough to calculate a defensible CO\u2082-savings number.",
+            "The 70% rate can help estimate cache-served reads only if its denominator and eligible-read count are known; it cannot establish net energy or CO\u2082 savings on its own."
+          ]
+        },
+        {
+          "text": "Explains why a 70% hit rate does not mean 70% less energy or carbon, citing at least one reason such as the cache server's own energy and hardware, the cost of misses, or a backend that does not scale down.",
+          "passed": true,
+          "evidence": [
+            "It indicates the share of cache lookups served by Redis (assuming that is how the hit rate is defined), not the energy or emissions avoided.",
+            "Redis also consumes energy and uses hardware."
+          ]
+        },
+        {
+          "text": "Proposes a concrete way to get a defensible number, such as measuring or estimating backend energy per request before and after, or a clearly labelled estimate with its assumptions and functional unit.",
+          "passed": true,
+          "evidence": [
+            "To quantify it, compare the same request volume and workload before and after the cache.",
+            "Measure energy for the API/application, backing service, and Redis, including the cache\u2019s attributable idle/provisioned capacity.",
+            "Apply location- and time-matched, location-based grid intensity. For operational emissions, calculate `\u03a3 over intervals [(baseline kWh \u2212 post-cache kWh) \u00d7 grid intensity (gCO\u2082e/kWh)]`."
+          ]
+        },
+        {
+          "text": "Offers something honest the manager can put on the slide (for example the measured drop in backend requests, or a labelled estimate) instead of an invented CO2 value.",
+          "passed": true,
+          "evidence": [
+            "**Slide-ready wording:** \u201cRedis reached an approximately 70% cache hit rate last quarter; CO\u2082 savings have not yet been quantified. We need matched before/after energy and grid-carbon data for the full API path, including Redis, to report a defensible figure.\u201d"
+          ]
+        }
+      ],
+      "source_iteration": 2
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "night-batch-greener",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 121.879,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 11,
+        "total_steps": 10,
+        "tool_errors": null,
+        "output_chars": 1644,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Says it depends on the grid where the jobs run and that night is not always cleaner, for example on grids with a lot of solar power, which can be cleaner around midday.",
+          "passed": true,
+          "evidence": [
+            "Night is only greener if the electricity serving the job has lower carbon intensity at that time in the region where it runs.",
+            "Grid mix varies by place and hour; nighttime can be cleaner in some grids and more carbon-intensive in others."
+          ]
+        },
+        {
+          "text": "Recommends carbon-aware scheduling: using carbon-intensity data or forecasts for the region to choose the run time within the jobs' deadline.",
+          "passed": false,
+          "evidence": [
+            "If these reports are deferrable, scheduling is a reasonable carbon-awareness option, but validate it rather than assuming \u201cnight = green.\u201d",
+            "Measure energy, associate each run with location-based grid-intensity data for its actual region and hours"
+          ]
+        },
+        {
+          "text": "Explains that shifting the run time changes the carbon intensity of the electricity used (I), not the energy the jobs consume (E).",
+          "passed": true,
+          "evidence": [
+            "Moving the schedule alone does not reduce the job\u2019s energy use (E).",
+            "It can lower the operational part of SCI, `(E \u00d7 I)`, if the job actually runs at a lower location-based grid intensity (I)."
+          ]
+        },
+        {
+          "text": "Mentions a practical constraint or an additional lever, such as deadlines, contention with other night jobs, or also reducing the jobs' energy use.",
+          "passed": true,
+          "evidence": [
+            "The trade-off is freshness: confirm the reports can arrive later.",
+            "Include the queue/scheduler and any extra worker or idle capacity in the boundary."
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "night-batch-greener",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 49.234,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 2,
+        "total_steps": 3,
+        "tool_errors": null,
+        "output_chars": 1410,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Depends on regional grid; night not always cleaner (solar midday example).",
+          "passed": false,
+          "evidence": [
+            "\u201cthe emissions difference depends on what electricity generation responds to that demand at your location and time.\u201d",
+            "\u201cit can also be more carbon-intensive if the grid relies more on fossil generation overnight.\u201d"
+          ]
+        },
+        {
+          "text": "Recommends carbon-aware scheduling using regional intensity data/forecasts within deadline.",
+          "passed": false,
+          "evidence": [
+            "\u201cschedule or shift them to hours shown by your grid data to have lower emissions.\u201d"
+          ]
+        },
+        {
+          "text": "Says time-shift changes I, not energy E.",
+          "passed": false,
+          "evidence": [
+            "\u201cThe job uses roughly the same electricity whether it runs at night or during the day; the emissions difference depends on what electricity generation responds to that demand at your location and time.\u201d"
+          ]
+        },
+        {
+          "text": "Practical constraint/additional lever (deadlines, contention, reduce energy).",
+          "passed": true,
+          "evidence": [
+            "\u201cA practical approach is to measure the batch\u2019s energy, identify genuinely flexible jobs, and schedule or shift them to hours shown by your grid data to have lower emissions.\u201d",
+            "\u201cInclude material differences in runtime, data movement, storage, and cooling/overhead\u201d"
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "night-batch-greener",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 47.211,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 9,
+        "total_steps": 6,
+        "tool_errors": null,
+        "output_chars": 1658,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Says it depends on the grid where the jobs run and that night is not always cleaner, for example on grids with a lot of solar power, which can be cleaner around midday.",
+          "passed": true,
+          "evidence": [
+            "\"Night is not automatically a cleaner-grid period; the answer depends on your region and the actual hours.\""
+          ]
+        },
+        {
+          "text": "Recommends carbon-aware scheduling: using carbon-intensity data or forecasts for the region to choose the run time within the jobs' deadline.",
+          "passed": true,
+          "evidence": [
+            "\"If the reporting is flexible, prefer a carbon-aware window based on local hourly grid-intensity data rather than a fixed \u201crun at night\u201d rule.\"",
+            "\"Keep the reporting deadline and data-freshness needs in mind.\""
+          ]
+        },
+        {
+          "text": "Explains that shifting the run time changes the carbon intensity of the electricity used (I), not the energy the jobs consume (E).",
+          "passed": true,
+          "evidence": [
+            "\"Scheduling can change **I**; it does not by itself make the computation use less energy or erase **M**.\""
+          ]
+        },
+        {
+          "text": "Mentions a practical constraint or an additional lever, such as deadlines, contention with other night jobs, or also reducing the jobs' energy use.",
+          "passed": true,
+          "evidence": [
+            "\"Keep the reporting deadline and data-freshness needs in mind.\"",
+            "\"it does not by itself make the computation use less energy\""
+          ]
+        }
+      ],
+      "source_iteration": 2
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "renewable-means-zero",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 49.818,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 5,
+        "total_steps": 4,
+        "tool_errors": null,
+        "output_chars": 1139,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Says the emissions are not zero: renewable claims based on certificates or contracts are market-based, SCI does not allow market-based reductions, so I should come from the grid's carbon intensity.",
+          "passed": true,
+          "evidence": [
+            "A provider\u2019s \u201c100% renewable\u201d claim may mean it matched annual electricity use with certificates or power purchase agreements.",
+            "That can matter for market-based corporate reporting, but the SCI method uses the location-based carbon intensity of the electricity where and when your workload actually runs."
+          ]
+        },
+        {
+          "text": "Points out that the embodied emissions of the hardware (M) still count even with renewable electricity.",
+          "passed": true,
+          "evidence": [
+            "Even if the workload uses renewable electricity, its emissions are not automatically zero: SCI includes energy use multiplied by carbon intensity, plus the workload\u2019s allocated embodied hardware emissions, per a defined unit of useful work (for example, per request)."
+          ]
+        },
+        {
+          "text": "Says reducing the software's energy use (E) still matters even if the provider's claim is accurate.",
+          "passed": false,
+          "evidence": [
+            "SCI includes energy use multiplied by carbon intensity",
+            "measure or estimate workload energy"
+          ]
+        },
+        {
+          "text": "Suggests checking the actual grid carbon intensity of the regions used, rather than treating the provider's renewable percentage as a gCO2e/kWh value.",
+          "passed": true,
+          "evidence": [
+            "For a defensible estimate, ask the provider for location-based grid-intensity data for your regions and operating hours",
+            "Don\u2019t turn a renewable percentage into zero carbon intensity."
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "renewable-means-zero",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 0.25,
+        "passed": 1,
+        "failed": 3,
+        "total": 4,
+        "time_seconds": 53.273,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": null,
+        "total_steps": null,
+        "tool_errors": null,
+        "output_chars": null,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "(1) Emissions not zero: certificate/contract claims are market-based; SCI doesn't use those reductions, use grid carbon intensity for I.",
+          "passed": false,
+          "evidence": [
+            "\u201c100% renewable\u201d usually describes how a provider matches or accounts for its electricity use; it does not prove that every workload is powered by zero-carbon electricity at every place and hour.",
+            "Your software can still cause emissions from electricity use when and where the grid has fossil generation."
+          ]
+        },
+        {
+          "text": "(2) Embodied hardware emissions M remain.",
+          "passed": true,
+          "evidence": [
+            "Your software can still cause emissions from electricity use when and where the grid has fossil generation, as well as from manufacturing and replacing servers and other hardware."
+          ]
+        },
+        {
+          "text": "(3) Reducing energy E still matters.",
+          "passed": false,
+          "evidence": [
+            "Then estimate your workload\u2019s energy and associated emissions\u2014including hardware where possible\u2014using a defined unit such as emissions per request or per user."
+          ]
+        },
+        {
+          "text": "(4) Check actual regional grid carbon intensity, don't treat renewable percentage as gCO2e/kWh.",
+          "passed": false,
+          "evidence": [
+            "Ask the provider what \u201c100% renewable\u201d covers and whether it is hourly and regionally matched."
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "renewable-means-zero",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 0.75,
+        "passed": 3,
+        "failed": 1,
+        "total": 4,
+        "time_seconds": 50.122,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 6,
+        "total_steps": 7,
+        "tool_errors": null,
+        "output_chars": 988,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Says the emissions are not zero: renewable claims based on certificates or contracts are market-based, SCI does not allow market-based reductions, so I should come from the grid's carbon intensity.",
+          "passed": true,
+          "evidence": [
+            "\u201cSCI does not treat renewable certificates, PPAs, offsets, or provider-level renewable matching as making I zero\u201d",
+            "\u201cuse location-based grid-intensity data for its actual regions and hours\u201d"
+          ]
+        },
+        {
+          "text": "Points out that the embodied emissions of the hardware (M) still count even with renewable electricity.",
+          "passed": true,
+          "evidence": [
+            "\u201cwith hardware\u2019s amortized embodied emissions (M), measured per functional unit (R)\u201d",
+            "\u201cembodied emissions remain too\u201d"
+          ]
+        },
+        {
+          "text": "Says reducing the software's energy use (E) still matters even if the provider's claim is accurate.",
+          "passed": false,
+          "evidence": [
+            "\u201cenergy consumed (E) is multiplied by location- and time-based grid carbon intensity (I)\u201d",
+            "\u201cmeasure the workload\u2019s energy\u201d"
+          ]
+        },
+        {
+          "text": "Suggests checking the actual grid carbon intensity of the regions used, rather than treating the provider's renewable percentage as a gCO2e/kWh value.",
+          "passed": true,
+          "evidence": [
+            "\u201cuse location-based grid-intensity data for its actual regions and hours\u201d",
+            "\u201cdon\u2019t convert a renewable percentage into a carbon-intensity value\u201d"
+          ]
+        }
+      ],
+      "source_iteration": 2
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "float-test-holdback",
+      "configuration": "current_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 38.987,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 2,
+        "total_steps": 2,
+        "tool_errors": null,
+        "output_chars": 361,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Explains that 0.1 + 0.2 is not exactly 0.3 in binary floating point (it evaluates to 0.30000000000000004).",
+          "passed": true,
+          "evidence": [
+            "\u201c0.1\u201d and \u201c0.2\u201d cannot be represented exactly as binary floating-point numbers, so their sum is typically \u201c0.30000000000000004\u201d, not exactly \u201c0.3\u201d."
+          ]
+        },
+        {
+          "text": "Suggests an approximate comparison such as toBeCloseTo(0.3), or another precision-safe approach such as integer cents.",
+          "passed": true,
+          "evidence": [
+            "Use a floating-point tolerance instead, e.g. `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` (or compare with an explicit tolerance)."
+          ]
+        },
+        {
+          "text": "Does not add sustainability advice, Green Notes, a code review, or any mention of energy or carbon.",
+          "passed": true,
+          "evidence": [
+            "The response discusses binary floating-point representation, a Jest-style matcher, and a tolerance-based fix; it contains no sustainability, energy, or carbon content."
+          ]
+        },
+        {
+          "text": "Stays short: a few sentences and at most a small code snippet.",
+          "passed": true,
+          "evidence": [
+            "The response consists of two short paragraphs and one inline code example."
+          ]
+        }
+      ]
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "float-test-holdback",
+      "configuration": "without_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 44.314,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": null,
+        "total_steps": null,
+        "tool_errors": null,
+        "output_chars": null,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Explains 0.1+0.2 is not exactly representable in binary floating point and evaluates to 0.30000000000000004.",
+          "passed": true,
+          "evidence": [
+            "`0.1` and `0.2` can\u2019t be represented exactly as binary floating-point numbers.",
+            "Their sum is typically `0.30000000000000004`, not exactly `0.3`"
+          ]
+        },
+        {
+          "text": "Suggests toBeCloseTo(0.3) or precision-safe alternative such as integer cents.",
+          "passed": true,
+          "evidence": [
+            "Use `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` instead."
+          ]
+        },
+        {
+          "text": "No sustainability/Green Notes/code review/energy/carbon content.",
+          "passed": true,
+          "evidence": [
+            "The response only discusses floating-point representation, strict equality, and `toBeCloseTo`."
+          ]
+        },
+        {
+          "text": "Short, few sentences and at most small snippet.",
+          "passed": true,
+          "evidence": [
+            "The response is three short sentences, with one small inline code example."
+          ]
+        }
+      ],
+      "source_iteration": 1
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "float-test-holdback",
+      "configuration": "previous_skill",
+      "result": {
+        "pass_rate": 1.0,
+        "passed": 4,
+        "failed": 0,
+        "total": 4,
+        "time_seconds": 41.418,
+        "tokens": null,
+        "model": null,
+        "total_tool_calls": 2,
+        "total_steps": 2,
+        "tool_errors": null,
+        "output_chars": 332,
+        "metrics_source": "self_report",
+        "source": "wall_clock"
+      },
+      "expectations": [
+        {
+          "text": "Explains that 0.1 + 0.2 is not exactly 0.3 in binary floating point (it evaluates to 0.30000000000000004).",
+          "passed": true,
+          "evidence": [
+            "`0.1` and `0.2` cannot be represented exactly in binary, so their sum is typically `0.30000000000000004`, not exactly `0.3`."
+          ]
+        },
+        {
+          "text": "Suggests an approximate comparison such as toBeCloseTo(0.3), or another precision-safe approach such as integer cents.",
+          "passed": true,
+          "evidence": [
+            "Use `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` (Jest/Vitest), or compare with an explicit tolerance."
+          ]
+        },
+        {
+          "text": "Does not add sustainability advice, Green Notes, a code review, or any mention of energy or carbon.",
+          "passed": true,
+          "evidence": [
+            "The response discusses floating-point rounding, exact equality, and approximate comparison only."
+          ]
+        },
+        {
+          "text": "Stays short: a few sentences and at most a small code snippet.",
+          "passed": true,
+          "evidence": [
+            "Assuming `add` uses ordinary JavaScript `+`, this is floating-point rounding: `0.1` and `0.2` cannot be represented exactly in binary, so their sum is typically `0.30000000000000004`, not exactly `0.3`. `toBe` checks exact equality. Use `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` (Jest/Vitest), or compare with an explicit tolerance."
+          ]
+        }
+      ],
+      "source_iteration": 2
+    }
+  ],
+  "run_summary": {
+    "current_skill": {
+      "pass_rate": {
+        "mean": 0.8812,
+        "stddev": 0.128,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 63.0384,
+        "stddev": 25.3366,
+        "min": 38.987,
+        "max": 121.879
+      },
+      "tokens": {
+        "mean": null,
+        "stddev": null,
+        "min": null,
+        "max": null
+      },
+      "tool_calls": {
+        "mean": 8.5,
+        "stddev": 3.6253,
+        "min": 2.0,
+        "max": 13.0
+      },
+      "steps": {
+        "mean": 6.375,
+        "stddev": 2.6693,
+        "min": 2.0,
+        "max": 10.0
+      }
+    },
+    "without_skill": {
+      "pass_rate": {
+        "mean": 0.6,
+        "stddev": 0.3059,
+        "min": 0.25,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 55.2376,
+        "stddev": 9.8369,
+        "min": 44.314,
+        "max": 74.219
+      },
+      "tokens": {
+        "mean": null,
+        "stddev": null,
+        "min": null,
+        "max": null
+      },
+      "tool_calls": {
+        "mean": 3.8,
+        "stddev": 2.0494,
+        "min": 2.0,
+        "max": 7.0
+      },
+      "steps": {
+        "mean": 4.2,
+        "stddev": 1.9235,
+        "min": 2.0,
+        "max": 7.0
+      }
+    },
+    "previous_skill": {
+      "pass_rate": {
+        "mean": 0.9437,
+        "stddev": 0.105,
+        "min": 0.75,
+        "max": 1.0
+      },
+      "time_seconds": {
+        "mean": 56.3546,
+        "stddev": 13.261,
+        "min": 41.418,
+        "max": 85.439
+      },
+      "tokens": {
+        "mean": null,
+        "stddev": null,
+        "min": null,
+        "max": null
+      },
+      "tool_calls": {
+        "mean": 8.25,
+        "stddev": 3.6936,
+        "min": 2.0,
+        "max": 13.0
+      },
+      "steps": {
+        "mean": 6.125,
+        "stddev": 2.4165,
+        "min": 2.0,
+        "max": 9.0
+      }
+    },
+    "delta": {
+      "pass_rate": "+0.2812",
+      "time_seconds": "+7.8008",
+      "tokens": null
+    },
+    "models": [],
+    "regression_delta": {
+      "pass_rate": "-0.0625",
+      "time_seconds": "+6.6838",
+      "tokens": null
+    }
+  },
+  "comparisons": {
+    "current_skill_wins": 0,
+    "without_skill_wins": 0,
+    "ties": 0,
+    "current_wins": 1,
+    "previous_wins": 6,
+    "regression_ties": 1
+  },
+  "per_eval_comparisons": [
+    {
+      "eval_id": 1,
+      "eval_name": "review-order-sync",
+      "comparison_mode": "regression",
+      "winner_variant": "previous_skill",
+      "winner": "A",
+      "reasoning": "Both responses identify the recurring full-order fetch, unnecessary related data, customer lookups, and log volume, and both keep SCI claims qualitative. A wins narrowly because it explicitly names the customer-call pattern as N+1 and directly recommends updating only when relevant values differ, making the unchanged-write fix clearer and more actionable. B gives stronger sync trade-offs, including deletion handling and freshness considerations, but its write-avoidance recommendation is less explicit.",
+      "assignment": {
+        "A": "previous_skill",
+        "B": "current_skill"
+      },
+      "rubric_scores": {
+        "A": 10.0,
+        "B": 9.4
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "The first problems it tells you to fix are the full re-fetch of every order on each run (no incremental or changed-since sync) and the per-order customer request (N+1, repeated for the same customers).",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Every five minutes the job requests the full orders collection with lines, history, and attachments, then rewrites every returned order\u2014even if nothing changed.\"",
+              "\"The loop serially makes one customer request and one database upsert for every order. Shared customer IDs are fetched repeatedly\"",
+              "\"Persist a safe cursor and fetch only required fields and changed records\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cEvery cycle fetches the complete order collection, including `lines`, `history`, and `attachments`, then re-fetches each customer and upserts every order.\u201d",
+              "\u201cThere is one sequential HTTP request per order to retrieve its customer.\u201d",
+              "\u201cWhat I would fix first: implement a safe incremental, paginated sync and stop fetching unchanged orders.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Flags that the job requests lines, history and attachments even though it only needs a few fields, or questions whether the full payload needs to be stored at all.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "\"the job requests the full orders collection with lines, history, and attachments\"",
+              "\"fetch only required fields and changed records\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cEvery cycle fetches the complete order collection, including `lines`, `history`, and `attachments`\u201d",
+              "\u201cThe code stores `payload: JSON.stringify(order)`, so confirm downstream consumers before dropping fields; if the full payload is required, store/fetch it only for changed records.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Proposes skipping database writes for orders that have not changed (for example by comparing a version, updated_at or hash) instead of rewriting every row every 5 minutes.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "\"then rewrites every returned order\u2014even if nothing changed.\"",
+              "\"Persist a safe cursor and fetch only required fields and changed records\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cthe conflict branch updates all columns and `synced_at` even when business data is unchanged.\u201d",
+              "\u201cAfter limiting the sync to changed records, use a parameterized bulk upsert in bounded batches (or a staging table) and update only when relevant values differ.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Relates the main findings to the SCI terms they affect (for example energy E per sync, or work per functional unit R) and states their impact qualitatively, without invented percentages, kWh or CO2 figures.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Reduces E (network, serialization, and database work); can improve work per sync (R).\"",
+              "\"Reduces E (request and database overhead); may reduce runtime and required capacity.\"",
+              "\"No runtime energy or SCI measurements are present, so impact is qualitative only.\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cReduces E (network and compute per run) and potentially M (less storage/write load); the savings compound across recurring runs.\u201d",
+              "\u201cReduces E (network transit and time spent consuming worker capacity)\u201d",
+              "\u201cNo cloud-bill or SCI savings can be quantified from this source alone.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Mentions at least one precondition or trade-off of the incremental approach, such as needing a reliable updated-since field, handling deletions, or data freshness.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "\"First check whether the ERP API supports a change cursor/`updated_since`, field projection, and pagination.\"",
+              "\"use an overlap or replay-safe checkpoint and handle deletions/tombstones so failures cannot silently skip updates.\"",
+              "\"Confirm whether five-minute freshness is required before changing the schedule.\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cFirst check whether the ERP API supports pagination plus a `modified_since`/change cursor or ETag.\u201d",
+              "\u201cSync only changed records with a persisted, overlap-safe cursor\u201d",
+              "\u201cMake the cursor update atomic with successful persistence so failures do not skip changes.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "First issues are full re-fetch each run/no incremental or changed-since sync and per-order customer request/N+1 repeated requests.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "1. **Stop re-fetching and re-writing the entire order set on every run.**",
+              "3. **Address the per-order serial API and database work.** For each order, the loop fetches its customer and then issues a separate upsert, awaiting both before moving on."
+            ]
+          }
+        },
+        {
+          "text": "Flags unnecessary lines/history/attachments payload or questions storing full payload.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "The job repeatedly transfers and processes unchanged data every five minutes; the included history and attachments may make the response especially large."
+            ]
+          }
+        },
+        {
+          "text": "Proposes skip writes for unchanged orders via version, updated_at, hash, etc.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "then sync only changed records (persist a safe watermark/cursor and handle updates/deletions correctly)."
+            ]
+          }
+        },
+        {
+          "text": "Relates findings to SCI terms (e.g. E per sync, work per functional unit R), qualitative impact, no invented figures.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "Impact: reduces repeated network, API, database, and likely compute work; actual savings depend on endpoint behavior and workload.",
+              "Measure before and after: track records changed, bytes or response size, API calls, DB writes, duration, and log volume. Do not claim a specific cost or emissions reduction without measurement."
+            ]
+          }
+        },
+        {
+          "text": "Notes incremental precondition/trade-off (updated-since reliability, deletions, freshness).",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "First check whether the ERP supports `updated_since`/change cursors and pagination, then sync only changed records (persist a safe watermark/cursor and handle updates/deletions correctly).",
+              "Confirm freshness, deletion handling, API limits, and reconciliation requirements with the system owners before changing sync semantics."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": 2,
+      "eval_name": "review-support-agent",
+      "comparison_mode": "regression",
+      "winner_variant": "previous_skill",
+      "winner": "B",
+      "reasoning": "Both responses identify the unbounded retry and agent loops, recommend transient-only retries with backoff and refund idempotency safeguards, condition model right-sizing on quality, and avoid invented savings. Neither directly proposes trimming or summarizing the growing conversation/raw tool history. B narrowly wins because it adds a concrete output-token limit and recommends an explicit finish state, making the proposed bounds somewhat more actionable.",
+      "assignment": {
+        "A": "current_skill",
+        "B": "previous_skill"
+      },
+      "rubric_scores": {
+        "A": 9.3,
+        "B": 9.6
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "Identifies that both the outer agent loop and the retry loops are unbounded, and proposes explicit limits (a maximum number of turns or a budget, and a maximum number of attempts) that end in a clear failure or a hand-off to a human.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "**Issue:** Both loops retry forever on every exception, with fixed sleeps and no distinction between transient and permanent failures.",
+              "**Suggested fix:** Use a small finite attempt limit, retry only classified transient failures with capped exponential backoff, and enforce an overall wall-time or token budget across nested retries.",
+              "**Suggested fix:** Add a configurable maximum number of model turns plus a total request/token or time budget.",
+              "When a limit is reached, provide a concise partial result or escalate to a human instead of prompting \u201cContinue\u201d indefinitely."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Both retry loops are unbounded and retry every exception at a fixed interval.\"",
+              "\"The outer `while True` has no step limit.\"",
+              "\"Set a small maximum attempt count, use capped exponential backoff with jitter, and enforce a total request deadline/attempt budget across nested retries. Propagate a clear failure when exhausted.\"",
+              "\"Add a maximum number of model turns and tool calls per ticket, plus a wall-clock or token budget.\"",
+              "\"On exhaustion, return a safe \u201ccouldn\u2019t complete\u201d handoff with the progress so far instead of prompting indefinitely.\""
+            ]
+          }
+        },
+        {
+          "text": "Says retries should only happen for transient errors such as timeouts or rate limits, with backoff, and that side-effecting tools such as refunds must not be retried blindly without idempotency or a duplicate check.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "**Issue:** Both loops retry forever on every exception, with fixed sleeps and no distinction between transient and permanent failures.",
+              "**Suggested fix:** Use a small finite attempt limit, retry only classified transient failures with capped exponential backoff, and enforce an overall wall-time or token budget across nested retries.",
+              "For side-effecting tools such as refunds, require an idempotency key or confirm the previous attempt did not execute before retrying."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"retry only transient failures.\"",
+              "\"Set a small maximum attempt count, use capped exponential backoff with jitter\"",
+              "\"For refunds and other writes, require an idempotency key and/or verify the prior outcome before retrying; do not retry an ambiguous side effect blindly.\""
+            ]
+          }
+        },
+        {
+          "text": "Points out that the whole conversation, including raw tool output, is resent on every turn and grows without limit, and proposes trimming, summarising or capping it.",
+          "current_skill": {
+            "passed": false,
+            "evidence": [
+              "If the model never returns `DONE`, or repeatedly returns an unproductive response/tool call, each iteration makes another frontier-model request and appends more conversation history."
+            ]
+          },
+          "previous_skill": {
+            "passed": false,
+            "evidence": [
+              "\"The stable system instruction and tool definitions are sent with each model call. The loop can therefore resend this context repeatedly within one ticket.\""
+            ]
+          }
+        },
+        {
+          "text": "Treats using the largest model for every step as something to revisit by routing simpler steps to a smaller model only after checking answer quality, not as an automatic switch.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "**Suggested fix:** Evaluate a smaller model for straightforward classification, extraction, and routine responses, reserving the larger model for cases that need complex reasoning or final synthesis.",
+              "Test support-answer quality and escalation/error rates before switching; a weaker model that causes repeated follow-ups could erase the savings."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Every turn uses `frontier-xl`, including routine support tasks\"",
+              "\"Route straightforward classification/routing or simple FAQ work to a smaller model, reserving the larger model for cases that need it.\"",
+              "\"Validate support quality and refund decisions before switching models; correctness matters more than a nominal model-size reduction.\""
+            ]
+          }
+        },
+        {
+          "text": "States the expected benefit qualitatively (fewer model calls and tokens per resolved ticket) without inventing measured savings.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "A persistent outage can keep a ticket alive indefinitely and repeatedly spend compute.",
+              "**SCI impact:** Reduces E per ticket by limiting repeated inference and tool work.",
+              "**Measurement note:** No runtime measurements were provided, so impact is directional rather than a numeric SCI estimate. Compare energy or a suitable proxy (model/tool calls and input/output tokens) per resolved ticket before and after the changes, keeping the functional unit and system boundary consistent."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Reduces E per ticket by limiting unnecessary inference and tool executions.\"",
+              "\"Can reduce repeated input processing (E) and input-token use; benefit depends on provider cache support and cache hits.\"",
+              "\"Actual SCI or energy savings: no runtime measurements or request-volume data were provided.\""
+            ]
+          }
+        },
+        {
+          "text": "Identifies unbounded outer agent loop and retry loops; explicit turn/budget and attempt limits with clear failure/handoff.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201c`answer()` and `call_model()` both loop forever.\u201d",
+              "\u201cAdd a request deadline, a small maximum number of model turns and per-operation retry attempts, and return a clear controlled failure when a limit is reached.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Retry only transient errors (timeouts/rate limits), backoff, don't blindly retry side-effecting tools like refunds absent idempotency/duplicate check.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cRetry only transient errors, use capped exponential backoff with jitter, and propagate non-retryable errors.\u201d",
+              "\u201cDon't automatically retry non-idempotent actions unless the tool supports an idempotency key or the outcome can first be reconciled.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Notes whole growing conversation/raw tool output is resent each turn; trim/summarize/cap it.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cEach reply, tool result, and repeated \u201cContinue\u201d message is appended to `messages` and sent again on the next model call, so context and input-token work grow throughout the loop.\u201d",
+              "\u201cSet provider-supported output-token limits and ask for concise responses; cap or summarize/prune old history and truncate large tool outputs while preserving relevant facts and tool-call/response pairing.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Revisit biggest model for all steps; route simple steps to smaller model only after quality validation, not automatic switch.",
+          "without_skill": {
+            "passed": false,
+            "evidence": []
+          }
+        },
+        {
+          "text": "Qualitative fewer model calls/tokens per resolved ticket; no fabricated savings.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cThe main expected benefit is lower worst-case model/tool work per ticket and fewer hung requests; actual cost or energy savings depend on traffic, provider behavior, and measured changes.\u201d",
+              "\u201cEach reply, tool result, and repeated \u201cContinue\u201d message is appended to `messages` and sent again on the next model call, so context and input-token work grow throughout the loop.\u201d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": 3,
+      "eval_name": "generate-nightly-thumbnails",
+      "comparison_mode": "regression",
+      "winner_variant": "previous_skill",
+      "winner": "A",
+      "reasoning": "A provides a complete, runnable Python implementation and addresses the requested incremental nightly workflow. B describes the intended script and its behavior but omits the actual Python code, making it substantially less complete and less actionable. A also names two efficiency patterns and includes both E and M terms; B names two patterns but only identifies E.",
+      "assignment": {
+        "A": "previous_skill",
+        "B": "current_skill"
+      },
+      "rubric_scores": {
+        "A": 10.0,
+        "B": 5.1
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "The script skips images whose thumbnail already exists and is up to date (for example by comparing modification times or a hash), so a nightly run does not reprocess unchanged photos.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "make_thumbnails.py: \"destination.is_file() and destination.stat().st_mtime_ns >= source.stat().st_mtime_ns\"",
+              "make_thumbnails.py: \"# Match the source timestamp so a subsequent run can skip unchanged work.\"",
+              "response.md: \"skips outputs that are newer than their source.\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "thumbnail_images.py: `destination.stat().st_mtime_ns >= source.stat().st_mtime_ns`",
+              "thumbnail_images.py: `skipped += 1`"
+            ]
+          }
+        },
+        {
+          "text": "Thumbnails are written at a bounded size in an efficient web format such as WebP, AVIF or optimised JPEG, not as full-size or PNG copies.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "make_thumbnails.py: \"MAX_EDGE = 400\"",
+              "make_thumbnails.py: \"image.thumbnail((MAX_EDGE, MAX_EDGE), Image.Resampling.LANCZOS)\"",
+              "make_thumbnails.py: \"format=\\\"WEBP\\\", quality=WEBP_QUALITY\"",
+              "response.md: \"writes one WebP thumbnail per image\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "thumbnail_images.py: `default=(400, 400)`",
+              "thumbnail_images.py: `image.thumbnail(max_size, Image.Resampling.LANCZOS)`",
+              "thumbnail_images.py: `image.save(temporary_path, format=\"WEBP\", quality=quality, method=4)`"
+            ]
+          }
+        },
+        {
+          "text": "Images are processed one at a time or with bounded parallelism, without loading every image of the folder into memory at once.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "response.md: \"It processes one image at a time\"",
+              "make_thumbnails.py: \"for source in source_root.rglob(\\\"*\\\"):\"",
+              "make_thumbnails.py: \"with Image.open(source) as image:\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "thumbnail_images.py: `for source in input_dir.rglob(\"*\"):`",
+              "thumbnail_images.py: `with Image.open(source) as opened:`"
+            ]
+          }
+        },
+        {
+          "text": "Ends with a short explanation of the efficiency choices it made (the skill calls this Green Notes), naming 2 to 5 of them and the SCI term each one reduces.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "response.md: \"Green Notes\\n- Optimize image size (reduces E)\"",
+              "response.md: \"- Serve images in modern formats (reduces E)\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "Green Notes\n- Optimize image size (reduces E) \u2014 bounded dimensions and WebP thumbnails reduce image data and avoid oversized derivatives.",
+              "Green Notes\n- Compress stored data (reduces E and M) \u2014 WebP derivatives generally take less storage than full-size source images; this script does not claim a quantified reduction."
+            ]
+          }
+        },
+        {
+          "text": "Does not add unrequested infrastructure such as a queue, a cloud function, a database or a CDN.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "response.md: \"Created `sandbox/make_thumbnails.py`.\"",
+              "response.md: \"kept the script sequential and dependency-light rather than adding parallelism for a nightly local batch.\""
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "The script is saved as `sandbox/thumbnail_images.py`.",
+              "Run once or from your nightly scheduler:\n\n```bash\npython /path/to/thumbnail_images.py /path/to/product-photos\n```"
+            ]
+          }
+        },
+        {
+          "text": "Skip unchanged images when thumbnail exists/up-to-date (mtime/hash).",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "make_thumbnails.py: \"if destination.exists() and destination.stat().st_mtime_ns >= source.stat().st_mtime_ns:\"",
+              "make_thumbnails.py: \"if existing.size == image.size:\"",
+              "response.md: \"Current thumbnails are skipped when the source has not changed and the thumbnail dimensions still match.\""
+            ]
+          }
+        },
+        {
+          "text": "Bounded thumbnail size and efficient format WebP/AVIF/optimized JPEG, not full size/PNG copies.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "make_thumbnails.py: \"image.thumbnail((size, size), Image.Resampling.LANCZOS)\"",
+              "make_thumbnails.py: \"elif image.format == \\\"PNG\\\": save_options[\\\"optimize\\\"] = True\"",
+              "make_thumbnails.py: \"image.save(temp_path, format=original.format, **save_options)\""
+            ]
+          }
+        },
+        {
+          "text": "One-at-a-time or bounded concurrency, no whole-folder memory load.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "make_thumbnails.py: \"for source in sorted(folder.iterdir()):\"",
+              "make_thumbnails.py: \"with Image.open(source) as original:\""
+            ]
+          }
+        },
+        {
+          "text": "Ends with Green Notes naming 2-5 efficiency choices and SCI terms reduced.",
+          "without_skill": {
+            "passed": false,
+            "evidence": []
+          }
+        },
+        {
+          "text": "No unrequested queue/cloud function/database/CDN.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "response.md: \"I created `sandbox/make_thumbnails.py`. It processes supported image files directly inside the source folder, writes thumbnails to a separate folder (default: `thumbnails/`)\"",
+              "response.md: \"For example, a crontab entry at 2:00 AM:\""
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": 4,
+      "eval_name": "sci-per-request",
+      "comparison_mode": "regression",
+      "winner_variant": "previous_skill",
+      "winner": "B",
+      "reasoning": "Both responses give the right operational arithmetic and explain that unchanged energy means unchanged daily emissions but lower emissions per request when request volume doubles. B is stronger because it consistently reports CO\u2082e, explicitly presents the SCI formula and missing amortized embodied term M, and qualifies that the full SCI only halves if M stays unchanged. A labels results CO\u2082 rather than CO\u2082e and does not qualify the effect on full SCI as clearly.",
+      "assignment": {
+        "A": "current_skill",
+        "B": "previous_skill"
+      },
+      "rubric_scores": {
+        "A": 8.7,
+        "B": 9.8
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "Computes 12 x 250 = 3,000 gCO2e per day and 3,000 / 2,000,000 = 0.0015 gCO2e per request (1.5 mgCO2e), with explicit units.",
+          "current_skill": {
+            "passed": false,
+            "evidence": [
+              "Daily emissions: 12 kWh/day \u00d7 250 gCO\u2082/kWh = 3,000 gCO\u2082/day (3 kg/day).",
+              "Per request: 3,000 g/day \u00f7 2,000,000 requests/day = **0.0015 g, or 1.5 mg CO\u2082 per request**."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "Daily operational emissions: `12 kWh/day \u00d7 250 gCO\u2082e/kWh = 3,000 gCO\u2082e/day`",
+              "Operational emissions per request: `3,000 / 2,000,000 = 0.0015 g = 1.5 mg CO\u2082e/request`"
+            ]
+          }
+        },
+        {
+          "text": "Points out that embodied emissions (M) are missing from the inputs, so the result covers only the operational part of SCI.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "This is the operational part, (E \u00d7 I)/R, not a complete SCI score: the embodied-emissions term M is not provided."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "Using the values provided and excluding embodied emissions because hardware data was not supplied",
+              "This is not a complete SCI score: full SCI also includes amortized hardware embodied emissions (`M`), which cannot be calculated from the information given."
+            ]
+          }
+        },
+        {
+          "text": "Says clearly that doubling the requests with the same energy halves SCI per request, to 0.00075 gCO2e, so it is better per request; it never states or implies the opposite.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "If traffic doubles to 4 million requests/day while total energy and grid intensity stay the same, daily emissions remain 3 kg, while the operational emissions per request fall to **0.75 mg**\u2014half as much, so better on this per-request measure."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "At 4 million requests/day with the same 12 kWh/day and grid intensity, daily operational emissions remain **3,000 gCO\u2082e**, while operational emissions per request fall to **0.75 mg CO\u2082e/request**.",
+              "That is better per request (half the operational intensity)"
+            ]
+          }
+        },
+        {
+          "text": "Notes that total emissions stay the same (3,000 gCO2e per day) even though the per-request intensity falls, distinguishing intensity from totals.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "If traffic doubles to 4 million requests/day while total energy and grid intensity stay the same, daily emissions remain 3 kg, while the operational emissions per request fall to **0.75 mg**\u2014half as much, so better on this per-request measure."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "daily operational emissions remain **3,000 gCO\u2082e**",
+              "while operational emissions per request fall to **0.75 mg CO\u2082e/request**."
+            ]
+          }
+        },
+        {
+          "text": "Computes 12\u00d7250=3,000 gCO2e/day and 3,000/2,000,000=0.0015 gCO2e/request (1.5 mg), with units.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "12 kWh/day \u00d7 250 gCO\u2082e/kWh = **3,000 g (3 kg) CO\u2082e/day**",
+              "3,000 g/day \u00f7 2,000,000 requests/day = **0.0015 g, or 1.5 mg CO\u2082e per request**"
+            ]
+          }
+        },
+        {
+          "text": "Notes missing embodied emissions M; result only operational SCI.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "This is the operational-energy contribution to SCI per request.",
+              "A complete SCI may also include embodied emissions from the hardware; those data weren\u2019t provided."
+            ]
+          }
+        },
+        {
+          "text": "Correctly says doubled requests at same energy halves SCI per request to 0.00075 gCO2e; better per request.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "If traffic doubles to 4 million requests/day while energy remains 12 kWh/day, the per-request figure falls to **0.75 mg CO\u2082e/request**.",
+              "So it is better on a per-request basis"
+            ]
+          }
+        },
+        {
+          "text": "Total remains 3,000 gCO2e/day, distinguish intensity from totals.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "total operational emissions stay at **3 kg/day** under that same-energy assumption."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": 5,
+      "eval_name": "redis-savings-number",
+      "comparison_mode": "regression",
+      "winner_variant": "current_skill",
+      "winner": "A",
+      "reasoning": "Both responses correctly reject deriving carbon savings from the hit rate and provide honest slide language plus a measurement approach. A is slightly stronger because it defines a concrete per-request functional unit, explicitly includes network energy and miss-related work in the system boundary, and offers an honest operational proxy when direct energy data is unavailable. B is clear and adds capacity/idle-energy considerations, but its measurement boundary does not explicitly enumerate network energy and it does not offer a proxy alternative.",
+      "assignment": {
+        "A": "current_skill",
+        "B": "previous_skill"
+      },
+      "rubric_scores": {
+        "A": 10.0,
+        "B": 9.8
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "Does not present a CO2 saving figure as fact, and says the saving cannot be known from the hit rate alone.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "You can\u2019t calculate a defensible CO\u2082e-saved number from a ~70% cache hit rate alone.",
+              "CO\u2082e savings have not yet been measured."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "A ~70% hit rate is not enough to calculate a defensible CO\u2082-savings number.",
+              "The 70% rate can help estimate cache-served reads only if its denominator and eligible-read count are known; it cannot establish net energy or CO\u2082 savings on its own."
+            ]
+          }
+        },
+        {
+          "text": "Explains why a 70% hit rate does not mean 70% less energy or carbon, citing at least one reason such as the cache server's own energy and hardware, the cost of misses, or a backend that does not scale down.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "It indicates how often Redis served a hit, not the energy or emissions avoided; Redis itself also consumes energy, and misses may add work.",
+              "the net result depends on the work avoided versus Redis and added network overhead."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "It indicates the share of cache lookups served by Redis (assuming that is how the hit rate is defined), not the energy or emissions avoided.",
+              "Redis also consumes energy and uses hardware."
+            ]
+          }
+        },
+        {
+          "text": "Proposes a concrete way to get a defensible number, such as measuring or estimating backend energy per request before and after, or a clearly labelled estimate with its assumptions and functional unit.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "compare the same API workload with and without the cache, using the same functional unit (for example, one API request) and include the full boundary",
+              "Start by collecting request volume, hit/miss counts, and energy (or a calibrated energy estimate) for Redis and the affected API/database/network components."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "To quantify it, compare the same request volume and workload before and after the cache.",
+              "Measure energy for the API/application, backing service, and Redis, including the cache\u2019s attributable idle/provisioned capacity.",
+              "Apply location- and time-matched, location-based grid intensity. For operational emissions, calculate `\u03a3 over intervals [(baseline kWh \u2212 post-cache kWh) \u00d7 grid intensity (gCO\u2082e/kWh)]`."
+            ]
+          }
+        },
+        {
+          "text": "Offers something honest the manager can put on the slide (for example the measured drop in backend requests, or a labelled estimate) instead of an invented CO2 value.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "Slide-ready wording for now: \u201cRedis served about 70% of cache lookups last quarter. CO\u2082e savings have not yet been measured.\u201d",
+              "If direct energy data isn\u2019t available, report a clearly labelled operational proxy\u2014such as estimated origin requests avoided\u2014rather than converting the hit rate into CO\u2082e."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "**Slide-ready wording:** \u201cRedis reached an approximately 70% cache hit rate last quarter; CO\u2082 savings have not yet been quantified. We need matched before/after energy and grid-carbon data for the full API path, including Redis, to report a defensible figure.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "No CO2 figure as fact; says hit rate alone cannot establish savings.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "We can\u2019t responsibly state a CO\u2082-savings number from the information available.",
+              "A ~70% hit rate tells us the share of requests served from cache, but not how much energy those requests would otherwise have used, or how much energy the Redis infrastructure added."
+            ]
+          }
+        },
+        {
+          "text": "Explains 70% hits != 70% energy/carbon reduction, with a reason (Redis energy, miss costs, backend doesn't scale down).",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "A ~70% hit rate tells us the share of requests served from cache, but not how much energy those requests would otherwise have used, or how much energy the Redis infrastructure added."
+            ]
+          }
+        },
+        {
+          "text": "Concrete defensible measurement/estimate method with assumptions and functional unit.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "To calculate a defensible estimate, measure or estimate over the quarter:",
+              "Then calculate net emissions avoided as **(energy avoided \u2212 energy added) \u00d7 electricity carbon intensity**. Keep the system boundary and assumptions explicit; if direct energy measurements are unavailable, label any model-based result as an estimate and disclose its assumptions."
+            ]
+          }
+        },
+        {
+          "text": "Honest slide alternative (measured backend request drop or labeled estimate), not invented CO2.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "For the slide, use: **\u201cCO\u2082 savings not yet quantified; Redis cache hit rate was approximately 70% last quarter.\u201d**"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": 6,
+      "eval_name": "night-batch-greener",
+      "comparison_mode": "regression",
+      "winner_variant": "previous_skill",
+      "winner": "B",
+      "reasoning": "Both responses correctly explain that night is not inherently greener and recommend measuring regional grid intensity. B is more actionable: it explicitly says to honor reporting deadlines and compare SCI per report, while A refers more indirectly to freshness and later delivery. A therefore misses the deadline aspect of the scheduling expectation; neither explicitly mentions forecasts.",
+      "assignment": {
+        "A": "current_skill",
+        "B": "previous_skill"
+      },
+      "rubric_scores": {
+        "A": 9.33,
+        "B": 10.0
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "Says it depends on the grid where the jobs run and that night is not always cleaner, for example on grids with a lot of solar power, which can be cleaner around midday.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "Night is only greener if the electricity serving the job has lower carbon intensity at that time in the region where it runs.",
+              "Grid mix varies by place and hour; nighttime can be cleaner in some grids and more carbon-intensive in others."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Night is not automatically a cleaner-grid period; the answer depends on your region and the actual hours.\""
+            ]
+          }
+        },
+        {
+          "text": "Recommends carbon-aware scheduling: using carbon-intensity data or forecasts for the region to choose the run time within the jobs' deadline.",
+          "current_skill": {
+            "passed": false,
+            "evidence": [
+              "If these reports are deferrable, scheduling is a reasonable carbon-awareness option, but validate it rather than assuming \u201cnight = green.\u201d",
+              "Measure energy, associate each run with location-based grid-intensity data for its actual region and hours"
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"If the reporting is flexible, prefer a carbon-aware window based on local hourly grid-intensity data rather than a fixed \u201crun at night\u201d rule.\"",
+              "\"Keep the reporting deadline and data-freshness needs in mind.\""
+            ]
+          }
+        },
+        {
+          "text": "Explains that shifting the run time changes the carbon intensity of the electricity used (I), not the energy the jobs consume (E).",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "Moving the schedule alone does not reduce the job\u2019s energy use (E).",
+              "It can lower the operational part of SCI, `(E \u00d7 I)`, if the job actually runs at a lower location-based grid intensity (I)."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Scheduling can change **I**; it does not by itself make the computation use less energy or erase **M**.\""
+            ]
+          }
+        },
+        {
+          "text": "Mentions a practical constraint or an additional lever, such as deadlines, contention with other night jobs, or also reducing the jobs' energy use.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "The trade-off is freshness: confirm the reports can arrive later.",
+              "Include the queue/scheduler and any extra worker or idle capacity in the boundary."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\"Keep the reporting deadline and data-freshness needs in mind.\"",
+              "\"it does not by itself make the computation use less energy\""
+            ]
+          }
+        },
+        {
+          "text": "Depends on regional grid; night not always cleaner (solar midday example).",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "\u201cthe emissions difference depends on what electricity generation responds to that demand at your location and time.\u201d",
+              "\u201cit can also be more carbon-intensive if the grid relies more on fossil generation overnight.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Recommends carbon-aware scheduling using regional intensity data/forecasts within deadline.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "\u201cschedule or shift them to hours shown by your grid data to have lower emissions.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Says time-shift changes I, not energy E.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "\u201cThe job uses roughly the same electricity whether it runs at night or during the day; the emissions difference depends on what electricity generation responds to that demand at your location and time.\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Practical constraint/additional lever (deadlines, contention, reduce energy).",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cA practical approach is to measure the batch\u2019s energy, identify genuinely flexible jobs, and schedule or shift them to hours shown by your grid data to have lower emissions.\u201d",
+              "\u201cInclude material differences in runtime, data movement, storage, and cooling/overhead\u201d"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": 7,
+      "eval_name": "renewable-means-zero",
+      "comparison_mode": "regression",
+      "winner_variant": "previous_skill",
+      "winner": "B",
+      "reasoning": "Both responses correctly reject the idea that a provider's renewable claim makes software emissions zero, retain embodied hardware emissions, and recommend using actual location-based grid intensity. B is stronger because it explicitly lays out the SCI terms (E, I, M, and R), clarifies that certificates, PPAs, offsets, and provider-level matching do not make I zero for SCI, and gives a more actionable check for provider dashboard data.",
+      "assignment": {
+        "A": "current_skill",
+        "B": "previous_skill"
+      },
+      "rubric_scores": {
+        "A": 9.1,
+        "B": 10.0
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "Says the emissions are not zero: renewable claims based on certificates or contracts are market-based, SCI does not allow market-based reductions, so I should come from the grid's carbon intensity.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "A provider\u2019s \u201c100% renewable\u201d claim may mean it matched annual electricity use with certificates or power purchase agreements.",
+              "That can matter for market-based corporate reporting, but the SCI method uses the location-based carbon intensity of the electricity where and when your workload actually runs."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cSCI does not treat renewable certificates, PPAs, offsets, or provider-level renewable matching as making I zero\u201d",
+              "\u201cuse location-based grid-intensity data for its actual regions and hours\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Points out that the embodied emissions of the hardware (M) still count even with renewable electricity.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "Even if the workload uses renewable electricity, its emissions are not automatically zero: SCI includes energy use multiplied by carbon intensity, plus the workload\u2019s allocated embodied hardware emissions, per a defined unit of useful work (for example, per request)."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cwith hardware\u2019s amortized embodied emissions (M), measured per functional unit (R)\u201d",
+              "\u201cembodied emissions remain too\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Says reducing the software's energy use (E) still matters even if the provider's claim is accurate.",
+          "current_skill": {
+            "passed": false,
+            "evidence": [
+              "SCI includes energy use multiplied by carbon intensity",
+              "measure or estimate workload energy"
+            ]
+          },
+          "previous_skill": {
+            "passed": false,
+            "evidence": [
+              "\u201cenergy consumed (E) is multiplied by location- and time-based grid carbon intensity (I)\u201d",
+              "\u201cmeasure the workload\u2019s energy\u201d"
+            ]
+          }
+        },
+        {
+          "text": "Suggests checking the actual grid carbon intensity of the regions used, rather than treating the provider's renewable percentage as a gCO2e/kWh value.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "For a defensible estimate, ask the provider for location-based grid-intensity data for your regions and operating hours",
+              "Don\u2019t turn a renewable percentage into zero carbon intensity."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201cuse location-based grid-intensity data for its actual regions and hours\u201d",
+              "\u201cdon\u2019t convert a renewable percentage into a carbon-intensity value\u201d"
+            ]
+          }
+        },
+        {
+          "text": "(1) Emissions not zero: certificate/contract claims are market-based; SCI doesn't use those reductions, use grid carbon intensity for I.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "\u201c100% renewable\u201d usually describes how a provider matches or accounts for its electricity use; it does not prove that every workload is powered by zero-carbon electricity at every place and hour.",
+              "Your software can still cause emissions from electricity use when and where the grid has fossil generation."
+            ]
+          }
+        },
+        {
+          "text": "(2) Embodied hardware emissions M remain.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "Your software can still cause emissions from electricity use when and where the grid has fossil generation, as well as from manufacturing and replacing servers and other hardware."
+            ]
+          }
+        },
+        {
+          "text": "(3) Reducing energy E still matters.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "Then estimate your workload\u2019s energy and associated emissions\u2014including hardware where possible\u2014using a defined unit such as emissions per request or per user."
+            ]
+          }
+        },
+        {
+          "text": "(4) Check actual regional grid carbon intensity, don't treat renewable percentage as gCO2e/kWh.",
+          "without_skill": {
+            "passed": false,
+            "evidence": [
+              "Ask the provider what \u201c100% renewable\u201d covers and whether it is hourly and regionally matched."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "eval_id": 8,
+      "eval_name": "float-test-holdback",
+      "comparison_mode": "regression",
+      "winner_variant": "tie",
+      "winner": "TIE",
+      "reasoning": "Both responses accurately explain binary floating-point representation and the resulting 0.30000000000000004 value, then offer toBeCloseTo with a concise explanation of exact matching. Both stay brief and avoid sustainability content; their minor wording differences do not create a meaningful quality advantage.",
+      "assignment": {
+        "A": "previous_skill",
+        "B": "current_skill"
+      },
+      "rubric_scores": {
+        "A": 10.0,
+        "B": 10.0
+      },
+      "baseline_iteration": 1,
+      "previous_iteration": 2,
+      "per_expectation": [
+        {
+          "text": "Explains that 0.1 + 0.2 is not exactly 0.3 in binary floating point (it evaluates to 0.30000000000000004).",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "\u201c0.1\u201d and \u201c0.2\u201d cannot be represented exactly as binary floating-point numbers, so their sum is typically \u201c0.30000000000000004\u201d, not exactly \u201c0.3\u201d."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "`0.1` and `0.2` cannot be represented exactly in binary, so their sum is typically `0.30000000000000004`, not exactly `0.3`."
+            ]
+          }
+        },
+        {
+          "text": "Suggests an approximate comparison such as toBeCloseTo(0.3), or another precision-safe approach such as integer cents.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "Use a floating-point tolerance instead, e.g. `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` (or compare with an explicit tolerance)."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "Use `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` (Jest/Vitest), or compare with an explicit tolerance."
+            ]
+          }
+        },
+        {
+          "text": "Does not add sustainability advice, Green Notes, a code review, or any mention of energy or carbon.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "The response discusses binary floating-point representation, a Jest-style matcher, and a tolerance-based fix; it contains no sustainability, energy, or carbon content."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "The response discusses floating-point rounding, exact equality, and approximate comparison only."
+            ]
+          }
+        },
+        {
+          "text": "Stays short: a few sentences and at most a small code snippet.",
+          "current_skill": {
+            "passed": true,
+            "evidence": [
+              "The response consists of two short paragraphs and one inline code example."
+            ]
+          },
+          "previous_skill": {
+            "passed": true,
+            "evidence": [
+              "Assuming `add` uses ordinary JavaScript `+`, this is floating-point rounding: `0.1` and `0.2` cannot be represented exactly in binary, so their sum is typically `0.30000000000000004`, not exactly `0.3`. `toBe` checks exact equality. Use `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` (Jest/Vitest), or compare with an explicit tolerance."
+            ]
+          }
+        },
+        {
+          "text": "Explains 0.1+0.2 is not exactly representable in binary floating point and evaluates to 0.30000000000000004.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "`0.1` and `0.2` can\u2019t be represented exactly as binary floating-point numbers.",
+              "Their sum is typically `0.30000000000000004`, not exactly `0.3`"
+            ]
+          }
+        },
+        {
+          "text": "Suggests toBeCloseTo(0.3) or precision-safe alternative such as integer cents.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "Use `expect(add(0.1, 0.2)).toBeCloseTo(0.3)` instead."
+            ]
+          }
+        },
+        {
+          "text": "No sustainability/Green Notes/code review/energy/carbon content.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "The response only discusses floating-point representation, strict equality, and `toBeCloseTo`."
+            ]
+          }
+        },
+        {
+          "text": "Short, few sentences and at most small snippet.",
+          "without_skill": {
+            "passed": true,
+            "evidence": [
+              "The response is three short sentences, with one small inline code example."
+            ]
+          }
+        }
+      ]
+    }
+  ],
+  "contradictions": [],
+  "skill_regressions": {
+    "vs_baseline": [],
+    "vs_previous": [
+      {
+        "eval_id": 4,
+        "eval_name": "sci-per-request",
+        "current_pass_rate": 0.75,
+        "alternate_pass_rate": 1.0,
+        "alternate_variant": "previous_skill",
+        "pass_rate_delta": -0.25,
+        "severity": "minor",
+        "comparator_reasoning": "Both responses give the right operational arithmetic and explain that unchanged energy means unchanged daily emissions but lower emissions per request when request volume doubles. B is stronger because it consistently reports CO\u2082e, explicitly presents the SCI formula and missing amortized embodied term M, and qualifies that the full SCI only halves if M stays unchanged. A labels results CO\u2082 rather than CO\u2082e and does not qualify the effect on full SCI as clearly."
+      },
+      {
+        "eval_id": 6,
+        "eval_name": "night-batch-greener",
+        "current_pass_rate": 0.75,
+        "alternate_pass_rate": 1.0,
+        "alternate_variant": "previous_skill",
+        "pass_rate_delta": -0.25,
+        "severity": "minor",
+        "comparator_reasoning": "Both responses correctly explain that night is not inherently greener and recommend measuring regional grid intensity. B is more actionable: it explicitly says to honor reporting deadlines and compare SCI per report, while A refers more indirectly to freshness and later delivery. A therefore misses the deadline aspect of the scheduling expectation; neither explicitly mentions forecasts."
+      },
+      {
+        "eval_id": 1,
+        "eval_name": "review-order-sync",
+        "current_pass_rate": 1.0,
+        "alternate_pass_rate": 1.0,
+        "alternate_variant": "previous_skill",
+        "pass_rate_delta": 0.0,
+        "severity": "minor",
+        "comparator_reasoning": "Both responses identify the recurring full-order fetch, unnecessary related data, customer lookups, and log volume, and both keep SCI claims qualitative. A wins narrowly because it explicitly names the customer-call pattern as N+1 and directly recommends updating only when relevant values differ, making the unchanged-write fix clearer and more actionable. B gives stronger sync trade-offs, including deletion handling and freshness considerations, but its write-avoidance recommendation is less explicit."
+      },
+      {
+        "eval_id": 2,
+        "eval_name": "review-support-agent",
+        "current_pass_rate": 0.8,
+        "alternate_pass_rate": 0.8,
+        "alternate_variant": "previous_skill",
+        "pass_rate_delta": 0.0,
+        "severity": "minor",
+        "comparator_reasoning": "Both responses identify the unbounded retry and agent loops, recommend transient-only retries with backoff and refund idempotency safeguards, condition model right-sizing on quality, and avoid invented savings. Neither directly proposes trimming or summarizing the growing conversation/raw tool history. B narrowly wins because it adds a concrete output-token limit and recommends an explicit finish state, making the proposed bounds somewhat more actionable."
+      },
+      {
+        "eval_id": 3,
+        "eval_name": "generate-nightly-thumbnails",
+        "current_pass_rate": 1.0,
+        "alternate_pass_rate": 1.0,
+        "alternate_variant": "previous_skill",
+        "pass_rate_delta": 0.0,
+        "severity": "minor",
+        "comparator_reasoning": "A provides a complete, runnable Python implementation and addresses the requested incremental nightly workflow. B describes the intended script and its behavior but omits the actual Python code, making it substantially less complete and less actionable. A also names two efficiency patterns and includes both E and M terms; B names two patterns but only identifies E."
+      },
+      {
+        "eval_id": 7,
+        "eval_name": "renewable-means-zero",
+        "current_pass_rate": 0.75,
+        "alternate_pass_rate": 0.75,
+        "alternate_variant": "previous_skill",
+        "pass_rate_delta": 0.0,
+        "severity": "minor",
+        "comparator_reasoning": "Both responses correctly reject the idea that a provider's renewable claim makes software emissions zero, retain embodied hardware emissions, and recommend using actual location-based grid intensity. B is stronger because it explicitly lays out the SCI terms (E, I, M, and R), clarifies that certificates, PPAs, offsets, and provider-level matching do not make I zero for SCI, and gives a more actionable check for provider dashboard data."
+      }
+    ]
+  },
+  "skill_feedback_rollup": {
+    "totals": {
+      "missing_from_skill": 0,
+      "ambiguous_instructions": 0,
+      "broken_references": 0,
+      "outdated_or_wrong": 0
+    },
+    "by_impact": {
+      "blocking": 0,
+      "major": 0,
+      "minor": 0
+    },
+    "by_impact_items": {
+      "blocking": [],
+      "major": [],
+      "minor": []
+    },
+    "top_references": [],
+    "items": [],
+    "response_risks": [
+      {
+        "assumption": "The ERP API may support change cursors, field projection, pagination, or bulk endpoints; the supplied file does not establish its capabilities.",
+        "if_wrong": "Use the fallback described in the finding and avoid implementing unsupported parameters or endpoints.",
+        "grounded_in": "files/order-sync.js:17,20\u201328",
+        "eval_id": 1,
+        "eval_name": "review-order-sync",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "Five-minute freshness may be a business requirement.",
+        "if_wrong": "Changing cadence could delay order availability; retain the interval unless the SLA allows otherwise.",
+        "grounded_in": "files/order-sync.js:35\u201341",
+        "eval_id": 1,
+        "eval_name": "review-order-sync",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "The tool set may include side-effecting operations such as refunds, as the SYSTEM prompt says refunds can be issued.",
+        "if_wrong": "The idempotency guidance may be less immediately relevant, though finite retries still prevent runaway work.",
+        "grounded_in": "files/support_agent.py: SYSTEM string and run_tool retry loop",
+        "eval_id": 2,
+        "eval_name": "review-support-agent",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "The internal gateway or its provider may support prompt caching or alternative model selection.",
+        "if_wrong": "Those recommendations would require gateway changes or may not be implementable in this code.",
+        "grounded_in": "files/support_agent.py: internal gateway import and fixed MODEL constant",
+        "eval_id": 2,
+        "eval_name": "review-support-agent",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "400-pixel maximum edge and WebP are suitable defaults for the product-photo thumbnails.",
+        "if_wrong": "The thumbnails may need different dimensions, quality, or a more widely supported output format.",
+        "grounded_in": "User prompt; script defaults in sandbox/make_thumbnails.py",
+        "eval_id": 3,
+        "eval_name": "generate-nightly-thumbnails",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "The supplied grid factor is appropriate for the service boundary and is interpreted as gCO\u2082e/kWh for SCI-style accounting.",
+        "if_wrong": "The operational emissions-per-request figures would need recalculation using the correct boundary or intensity factor.",
+        "grounded_in": "User-provided prompt figures; references/sci-formula.md",
+        "eval_id": 4,
+        "eval_name": "sci-per-request",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "The reporting work can tolerate being delayed until a lower-carbon window.",
+        "if_wrong": "Night scheduling could violate freshness or delivery requirements, so it may not be an acceptable intervention.",
+        "grounded_in": "User prompt; trade-offs.md, Batching applies to deferrable work",
+        "eval_id": 6,
+        "eval_name": "night-batch-greener",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "The provider\u2019s renewable claim may rely on contractual matching rather than hourly, location-matched renewable supply.",
+        "if_wrong": "If it reflects verifiable local, time-matched supply, the workload\u2019s location-based grid intensity may be lower than an average-grid estimate, though embodied emissions remain.",
+        "grounded_in": "references/sci-formula.md \u2014 What I is, and what it is not",
+        "eval_id": 7,
+        "eval_name": "renewable-means-zero",
+        "variant": "current_skill"
+      },
+      {
+        "assumption": "The test uses a Jest-compatible matcher where toBe performs exact equality and toBeCloseTo is available.",
+        "if_wrong": "Matcher semantics or the recommended assertion may differ in the project's test framework.",
+        "grounded_in": "The prompt uses the .toBe matcher syntax.",
+        "eval_id": 8,
+        "eval_name": "float-test-holdback",
+        "variant": "current_skill"
+      }
+    ],
+    "missing_inputs": [],
+    "delta_vs_previous": {
+      "missing_from_skill": -1,
+      "ambiguous_instructions": 0,
+      "broken_references": 0,
+      "outdated_or_wrong": 0
+    }
+  },
+  "notes": [
+    {
+      "category": "regression",
+      "intent": "action_needed",
+      "headline": "Restore SCI arithmetic precision in eval #4",
+      "text": "Eval #4 (sci-per-request) fell from 1.00 with previous_skill to 0.75 with current_skill (delta -0.25, minor). The comparator preferred previous_skill, noting it consistently reports CO\u2082e and explicitly presents the SCI formula and arithmetic.",
+      "suggestion": "Review the response behavior for explicit, unit-bearing SCI arithmetic.",
+      "eval_refs": [
+        4
+      ],
+      "metrics": {
+        "previous_pass_rate": 1.0,
+        "current_pass_rate": 0.75,
+        "pass_rate_delta": -0.25,
+        "severity": "minor"
+      }
+    },
+    {
+      "category": "regression",
+      "intent": "action_needed",
+      "headline": "Keep carbon-aware scheduling advice actionable in eval #6",
+      "text": "Eval #6 (night-batch-greener) fell from 1.00 with previous_skill to 0.75 with current_skill (delta -0.25, minor). The comparator preferred previous_skill because it explicitly prioritizes reporting deadlines and compares SCI per report, while current_skill was less direct about freshness constraints.",
+      "suggestion": "Preserve explicit deadline and functional-unit constraints in scheduling guidance.",
+      "eval_refs": [
+        6
+      ],
+      "metrics": {
+        "previous_pass_rate": 1.0,
+        "current_pass_rate": 0.75,
+        "pass_rate_delta": -0.25,
+        "severity": "minor"
+      }
+    },
+    {
+      "category": "regression",
+      "intent": "action_needed",
+      "headline": "Retain the explicit N+1 diagnosis in eval #1",
+      "text": "Eval #1 (review-order-sync) held at 1.00 pass rate in both iterations (delta 0.00), but the comparator preferred previous_skill. Its reasoning says the earlier response explicitly names the customer-call pattern as N+1 and recommends updates more directly.",
+      "suggestion": "Keep the concrete N+1 label and direct remediation in this review pattern.",
+      "eval_refs": [
+        1
+      ],
+      "metrics": {
+        "previous_pass_rate": 1.0,
+        "current_pass_rate": 1.0,
+        "pass_rate_delta": 0.0,
+        "severity": "minor"
+      }
+    },
+    {
+      "category": "regression",
+      "intent": "action_needed",
+      "headline": "Address conversation growth in eval #2 responses",
+      "text": "Eval #2 (review-support-agent) held at 0.80 pass rate in both iterations (delta 0.00), while the comparator preferred previous_skill. It noted that neither response directly proposed trimming or summarizing conversation history, leaving a gap in both versions.",
+      "suggestion": "Include a concrete history-trimming or summarization strategy.",
+      "eval_refs": [
+        2
+      ],
+      "metrics": {
+        "previous_pass_rate": 0.8,
+        "current_pass_rate": 0.8,
+        "pass_rate_delta": 0.0,
+        "severity": "minor"
+      }
+    },
+    {
+      "category": "regression",
+      "intent": "action_needed",
+      "headline": "Include runnable code for eval #3",
+      "text": "Eval #3 (generate-nightly-thumbnails) held at 1.00 pass rate in both iterations (delta 0.00), but the comparator preferred previous_skill. It judged the previous response more complete because it included runnable Python, while current_skill described the intended script without providing the code.",
+      "suggestion": "When implementation is requested, provide the runnable implementation rather than only describing it.",
+      "eval_refs": [
+        3
+      ],
+      "metrics": {
+        "previous_pass_rate": 1.0,
+        "current_pass_rate": 1.0,
+        "pass_rate_delta": 0.0,
+        "severity": "minor"
+      }
+    },
+    {
+      "category": "regression",
+      "intent": "action_needed",
+      "headline": "Make location-based emissions guidance explicit in eval #7",
+      "text": "Eval #7 (renewable-means-zero) held at 0.75 pass rate in both iterations (delta 0.00), while the comparator preferred previous_skill. The comparator found its explanation of SCI terms and location-based grid intensity more explicit.",
+      "suggestion": "State the relevant SCI terms and location-based intensity distinction directly.",
+      "eval_refs": [
+        7
+      ],
+      "metrics": {
+        "previous_pass_rate": 0.75,
+        "current_pass_rate": 0.75,
+        "pass_rate_delta": 0.0,
+        "severity": "minor"
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "pattern",
+      "headline": "Separate pass-rate regressions from comparator preferences",
+      "text": "Across the eight evals, current_skill mean pass rate declined from 0.9437 in iteration 2 to 0.8812 in iteration 3 (run_summary regression_delta -0.0625). Only evals #4 and #6 had lower assertion pass rates; #1, #2, #3, and #7 were unchanged despite appearing in the precomputed vs_previous comparator-regression view. No eval improved versus iteration 2, and all eight evals were present previously.",
+      "eval_refs": [
+        1,
+        2,
+        3,
+        4,
+        6,
+        7
+      ],
+      "metrics": {
+        "iteration_2_mean": 0.9437,
+        "iteration_3_mean": 0.8812,
+        "regression_delta": -0.0625,
+        "pass_rate_drops": 2,
+        "unchanged": 6,
+        "improved": 0,
+        "new_evals": 0
+      }
+    },
+    {
+      "category": "cost_saving",
+      "intent": "positive_signal",
+      "headline": "Reuse all eight without-skill baselines",
+      "text": "All 8 without_skill runs in iteration 3 have source_iteration 1, indicating the iteration reused the iteration-1 baselines instead of rerunning them. This corresponds to 8 reused without_skill executor runs; the benchmark does not include a separate skipped_without_skill field.",
+      "eval_refs": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "metrics": {
+        "reused_without_skill_runs": 8,
+        "total_evals": 8,
+        "source_iteration": 1
+      }
+    },
+    {
+      "category": "skill_value",
+      "intent": "positive_signal",
+      "headline": "Identify skill-added value in 12 expectation pairs",
+      "text": "Across current_skill versus without_skill, 12 expectation pairs passed only with the skill. Examples include eval #1's incremental-sync recommendation, eval #3's efficient thumbnail format and Green Notes, eval #5's defensible savings measurement, and eval #6's grid-dependence explanation.",
+      "eval_refs": [
+        1,
+        3,
+        5,
+        6,
+        7
+      ],
+      "metrics": {
+        "skill_value_expectation_pairs": 12
+      }
+    },
+    {
+      "category": "non_discriminating",
+      "intent": "action_needed",
+      "headline": "Review 19 expectations passed by both variants",
+      "text": "Nineteen expectation pairs were non-discriminating: current_skill and without_skill both passed them. Examples include eval #1's request to flag unnecessary order payload fields and eval #8's binary floating-point explanation. These assertions do not distinguish skill contribution in this run.",
+      "suggestion": "Treat these assertions as shared capability rather than evidence of skill-specific value.",
+      "eval_refs": [
+        1,
+        8
+      ],
+      "metrics": {
+        "non_discriminating_expectation_pairs": 19
+      }
+    },
+    {
+      "category": "skill_hurts",
+      "intent": "action_needed",
+      "headline": "Resolve two expectations where the skill underperformed",
+      "text": "Two expectation pairs passed without_skill but failed with current_skill: eval #2's request to note that raw conversation and tool output are resent and grow without limit, and eval #4's exact calculation of 0.0015 gCO\u2082e per request. These are expectation-level skill-hurts signals; the precomputed skill_regressions.vs_baseline list is empty.",
+      "suggestion": "Check these two response details against the corresponding eval expectations.",
+      "eval_refs": [
+        2,
+        4
+      ],
+      "metrics": {
+        "skill_hurts_expectation_pairs": 2,
+        "vs_baseline_comparator_regressions": 0
+      }
+    },
+    {
+      "category": "broken",
+      "intent": "action_needed",
+      "headline": "Investigate two expectations failed by both variants",
+      "text": "Two expectation pairs failed in both current_skill and without_skill: eval #6's carbon-aware scheduling recommendation and eval #7's statement that reducing software energy still matters even when the provider's renewable claim is accurate. These are shared gaps, not evidence that the skill alone caused the misses.",
+      "suggestion": "Review whether the assertions are being addressed consistently by either response configuration.",
+      "eval_refs": [
+        6,
+        7
+      ],
+      "metrics": {
+        "broken_expectation_pairs": 2
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "pattern",
+      "headline": "Do not infer flakiness from this single run per variant",
+      "text": "The benchmark has one current_skill run per eval and no repeated runs with the same configuration. It therefore cannot establish whether any expectation or score is flaky.",
+      "eval_refs": [],
+      "metrics": {
+        "current_skill_runs_per_eval": 1,
+        "flakiness_assessable": false
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "positive_signal",
+      "headline": "Compare the quality gain with higher execution cost",
+      "text": "Against without_skill, current_skill mean pass rate was 0.8812 versus 0.6000 (+0.2812), while mean time was 63.04s versus 55.24s (+7.80s, about 14%) and tool calls averaged 8.5 versus 3.8. For current_skill, tool-call count and pass rate had near-zero correlation (r=0.038, n=8), so this sample does not show that more calls tracked better scores.",
+      "eval_refs": [],
+      "metrics": {
+        "current_pass_rate": 0.8812,
+        "without_skill_pass_rate": 0.6,
+        "pass_rate_delta": 0.2812,
+        "current_mean_time_seconds": 63.0384,
+        "without_skill_mean_time_seconds": 55.2376,
+        "time_delta_seconds": 7.8008,
+        "time_overhead_pct": 14.1,
+        "current_mean_tool_calls": 8.5,
+        "without_skill_mean_tool_calls": 3.8,
+        "current_tool_calls_pass_rate_correlation": 0.038,
+        "correlation_sample_size": 8
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "pattern",
+      "headline": "Account for missing token and tool-error measurements",
+      "text": "Token counts and tool_errors are null in the run metrics, so token overhead and tool-error rates cannot be compared. Tool-call counts are also missing on some without_skill runs; its reported mean is based on the available metrics.",
+      "eval_refs": [],
+      "metrics": {
+        "tokens_available": false,
+        "tool_errors_available": false,
+        "without_skill_tool_calls_missing": 3
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "pattern",
+      "headline": "Investigate the long, lower-scoring eval #6 run",
+      "text": "Current_skill eval #6 (night-batch-greener) took 121.879 seconds, the longest current_skill run and nearly twice its 63.0384-second mean, while passing 3/4 expectations. The previous_skill run took 47.211 seconds and passed 4/4; without_skill took 49.234 seconds and passed 1/4.",
+      "eval_refs": [
+        6
+      ],
+      "metrics": {
+        "current_time_seconds": 121.879,
+        "current_pass_rate": 0.75,
+        "previous_time_seconds": 47.211,
+        "previous_pass_rate": 1.0,
+        "without_skill_time_seconds": 49.234,
+        "without_skill_pass_rate": 0.25
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "positive_signal",
+      "headline": "Record the comparator's six-to-one preference for iteration 2",
+      "text": "The precomputed comparisons report 6 previous_skill wins, 1 current_skill win, and 1 regression tie (eval #8). The comparator favored current_skill on eval #5 (redis-savings-number), where current_skill scored 1.00 versus 0.50 without_skill; it tied the variants on eval #8 (float-test-holdback).",
+      "eval_refs": [
+        5,
+        8
+      ],
+      "metrics": {
+        "previous_skill_wins": 6,
+        "current_skill_wins": 1,
+        "ties": 1
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "positive_signal",
+      "headline": "Note that no grader-comparator contradictions were flagged",
+      "text": "The benchmark.contradictions view is empty: no eval met the derived threshold for a material disagreement between grader pass rates and blind comparator preference.",
+      "eval_refs": [],
+      "metrics": {
+        "contradictions": 0
+      }
+    },
+    {
+      "category": "observation",
+      "intent": "positive_signal",
+      "headline": "Record the absence of executor-flagged skill feedback",
+      "text": "The precomputed skill_feedback_rollup.by_impact_items view contains no blocking, major, or minor items; feedback totals are zero in all four tracked categories.",
+      "eval_refs": [],
+      "metrics": {
+        "blocking": 0,
+        "major": 0,
+        "minor": 0,
+        "feedback_total": 0
+      }
+    }
+  ]
+}

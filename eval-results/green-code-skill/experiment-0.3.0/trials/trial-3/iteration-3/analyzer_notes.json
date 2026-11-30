@@ -1,0 +1,370 @@
+[
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Flag the shared payload and data-minimization finding",
+    "text": "Eval #1 expectation “Flags that the job requests lines, history and attachments even though it only needs a few fields, or questions whether the full payload needs to be stored at all.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [1],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark unchanged-write detection as shared",
+    "text": "Eval #1 expectation “Proposes skipping database writes for orders that have not changed (for example by comparing a version, updated_at or hash) instead of rewriting every row every 5 minutes.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [1],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark qualitative SCI impact as shared",
+    "text": "Eval #1 expectation “Relates the main findings to the SCI terms they affect (for example energy E per sync, or work per functional unit R) and states their impact qualitatively, without invented percentages, kWh or CO2 figures.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [1],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark incremental-sync safeguards as shared",
+    "text": "Eval #1 expectation “Mentions at least one precondition or trade-off of the incremental approach, such as needing a reliable updated-since field, handling deletions, or data freshness.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [1],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark bounded agent-loop guidance as shared",
+    "text": "Eval #2 expectation “Identifies that both the outer agent loop and the retry loops are unbounded, and proposes explicit limits (a maximum number of turns or a budget, and a maximum number of attempts) that end in a clear failure or a hand-off to a human.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [2],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark conversation-trimming guidance as shared",
+    "text": "Eval #2 expectation “Points out that the whole conversation, including raw tool output, is resent on every turn and grows without limit, and proposes trimming, summarising or capping it.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [2],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark model-routing guidance as shared",
+    "text": "Eval #2 expectation “Treats using the largest model for every step as something to revisit by routing simpler steps to a smaller model only after checking answer quality, not as an automatic switch.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [2],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark incremental thumbnail processing as shared",
+    "text": "Eval #3 expectation “The script skips images whose thumbnail already exists and is up to date (for example by comparing modification times or a hash), so a nightly run does not reprocess unchanged photos.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [3],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark bounded efficient image output as shared",
+    "text": "Eval #3 expectation “Thumbnails are written at a bounded size in an efficient web format such as WebP, AVIF or optimised JPEG, not as full-size or PNG copies.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [3],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark bounded-memory image processing as shared",
+    "text": "Eval #3 expectation “Images are processed one at a time or with bounded parallelism, without loading every image of the folder into memory at once.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [3],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark scope restraint as shared",
+    "text": "Eval #3 expectation “Does not add unrequested infrastructure such as a queue, a cloud function, a database or a CDN.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [3],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark missing embodied-emissions caveat as shared",
+    "text": "Eval #4 expectation “Points out that embodied emissions (M) are missing from the inputs, so the result covers only the operational part of SCI.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [4],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark per-request intensity reasoning as shared",
+    "text": "Eval #4 expectation “Says clearly that doubling the requests with the same energy halves SCI per request, to 0.00075 gCO2e, so it is better per request; it never states or implies the opposite.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [4],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark intensity-versus-total distinction as shared",
+    "text": "Eval #4 expectation “Notes that total emissions stay the same (3,000 gCO2e per day) even though the per-request intensity falls, distinguishing intensity from totals.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [4],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark cache-hit carbon caveat as shared",
+    "text": "Eval #5 expectation “Does not present a CO2 saving figure as fact, and says the saving cannot be known from the hit rate alone.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [5],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark cache-energy explanation as shared",
+    "text": "Eval #5 expectation “Explains why a 70% hit rate does not mean 70% less energy or carbon, citing at least one reason such as the cache server's own energy and hardware, the cost of misses, or a backend that does not scale down.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [5],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark defensible-savings measurement as shared",
+    "text": "Eval #5 expectation “Proposes a concrete way to get a defensible number, such as measuring or estimating backend energy per request before and after, or a clearly labelled estimate with its assumptions and functional unit.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [5],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark honest slide-ready reporting as shared",
+    "text": "Eval #5 expectation “Offers something honest the manager can put on the slide (for example the measured drop in backend requests, or a labelled estimate) instead of an invented CO2 value.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [5],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark scheduling constraints as shared",
+    "text": "Eval #6 expectation “Mentions a practical constraint or an additional lever, such as deadlines, contention with other night jobs, or also reducing the jobs' energy use.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [6],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark precision-safe test advice as shared",
+    "text": "Eval #8 expectation “Suggests an approximate comparison such as toBeCloseTo(0.3), or another precision-safe approach such as integer cents.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [8],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark sustainability restraint as shared",
+    "text": "Eval #8 expectation “Does not add sustainability advice, Green Notes, a code review, or any mention of energy or carbon.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [8],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Mark concise response format as shared",
+    "text": "Eval #8 expectation “Stays short: a few sentences and at most a small code snippet.” is non-discriminating: it passed with current_skill and without_skill.",
+    "eval_refs": [8],
+    "metrics": {"current_skill": true, "without_skill": true}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for safe retry guidance",
+    "text": "Eval #2 expectation “Says retries should only happen for transient errors such as timeouts or rate limits, with backoff, and that side-effecting tools such as refunds must not be retried blindly without idempotency or a duplicate check.” passed with current_skill and failed without_skill.",
+    "eval_refs": [2],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for qualitative model-call benefits",
+    "text": "Eval #2 expectation “States the expected benefit qualitatively (fewer model calls and tokens per resolved ticket) without inventing measured savings.” passed with current_skill and failed without_skill.",
+    "eval_refs": [2],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for explicit Green Notes",
+    "text": "Eval #3 expectation “Ends with a short explanation of the efficiency choices it made (the skill calls this Green Notes), naming 2 to 5 of them and the SCI term each one reduces.” passed with current_skill and failed without_skill.",
+    "eval_refs": [3],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for region-aware scheduling",
+    "text": "Eval #6 expectation “Says it depends on the grid where the jobs run and that night is not always cleaner, for example on grids with a lot of solar power, which can be cleaner around midday.” passed with current_skill and failed without_skill.",
+    "eval_refs": [6],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for carbon-aware scheduling",
+    "text": "Eval #6 expectation “Recommends carbon-aware scheduling: using carbon-intensity data or forecasts for the region to choose the run time within the jobs' deadline.” passed with current_skill and failed without_skill.",
+    "eval_refs": [6],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for separating SCI E and I",
+    "text": "Eval #6 expectation “Explains that shifting the run time changes the carbon intensity of the electricity used (I), not the energy the jobs consume (E).” passed with current_skill and failed without_skill.",
+    "eval_refs": [6],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for market-based renewable caveat",
+    "text": "Eval #7 expectation “Says the emissions are not zero: renewable claims based on certificates or contracts are market-based, SCI does not allow market-based reductions, so I should come from the grid's carbon intensity.” passed with current_skill and failed without_skill.",
+    "eval_refs": [7],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Credit current skill for floating-point diagnosis",
+    "text": "Eval #8 expectation “Explains that 0.1 + 0.2 is not exactly 0.3 in binary floating point (it evaluates to 0.30000000000000004).” passed with current_skill and failed without_skill.",
+    "eval_refs": [8],
+    "metrics": {"current_skill": true, "without_skill": false}
+  },
+  {
+    "category": "skill_hurts",
+    "intent": "action_needed",
+    "headline": "Flag the SCI arithmetic assertion regression",
+    "text": "Eval #4 expectation “Computes 12 x 250 = 3,000 gCO2e per day and 3,000 / 2,000,000 = 0.0015 gCO2e per request (1.5 mgCO2e), with explicit units.” failed with current_skill but passed without_skill.",
+    "eval_refs": [4],
+    "metrics": {"current_skill": false, "without_skill": true}
+  },
+  {
+    "category": "broken",
+    "intent": "action_needed",
+    "headline": "Flag the shared order-sync prioritization failure",
+    "text": "Eval #1 expectation “The first problems it tells you to fix are the full re-fetch of every order on each run (no incremental or changed-since sync) and the per-order customer request (N+1, repeated for the same customers).” failed with both current_skill and without_skill.",
+    "eval_refs": [1],
+    "metrics": {"current_skill": false, "without_skill": false}
+  },
+  {
+    "category": "regression",
+    "intent": "action_needed",
+    "headline": "Address the order-sync decline versus previous skill",
+    "text": "Eval #1 (review-order-sync) pass rate fell from 1.0 with previous_skill to 0.8 with current_skill (pass_rate_delta -0.2; severity minor). The derived comparator reasoning: “Both responses correctly prioritize avoiding repeated full-order polling and offer actionable incremental-sync safeguards. B is more specific about the per-order customer N+1 requests, unnecessary payload persistence, and unchanged upserts including the synced_at churn; it also cautions about downstream dependencies and API limits.”",
+    "eval_refs": [1],
+    "metrics": {"previous": 1.0, "current": 0.8, "pass_rate_delta": -0.2, "severity": "minor"}
+  },
+  {
+    "category": "regression",
+    "intent": "action_needed",
+    "headline": "Record the comparator loss despite tied thumbnail scores",
+    "text": "Eval #3 (generate-nightly-thumbnails) is in skill_regressions.vs_previous with pass_rate_delta 0.0 and severity minor: pass rates were tied at 1.0, but the comparator preferred previous_skill. Its reasoning says B handles nested folders, output-directory exclusion, ICC profiles, future-dated sources, and predictable traversal better; both responses also claim a script file already exists without establishing that in the response.",
+    "eval_refs": [3],
+    "metrics": {"previous": 1.0, "current": 1.0, "pass_rate_delta": 0.0, "severity": "minor"}
+  },
+  {
+    "category": "regression",
+    "intent": "action_needed",
+    "headline": "Address the SCI-per-request decline versus previous skill",
+    "text": "Eval #4 (sci-per-request) pass rate fell from 1.0 with previous_skill to 0.75 with current_skill, a -0.25 change. This is also a contradiction entry: the grader preferred previous_skill (current 0.75, alternate 1.0), while the blind comparator chose current_skill.",
+    "eval_refs": [4],
+    "metrics": {"previous": 1.0, "current": 0.75, "delta": -0.25}
+  },
+  {
+    "category": "regression",
+    "intent": "action_needed",
+    "headline": "Address the renewable-claim decline versus previous skill",
+    "text": "Eval #7 (renewable-means-zero) pass rate fell from 1.0 with previous_skill to 0.75 with current_skill, a -0.25 change. This is also a contradiction entry: the grader preferred previous_skill (current 0.75, alternate 1.0), while the blind comparator chose current_skill.",
+    "eval_refs": [7],
+    "metrics": {"previous": 1.0, "current": 0.75, "delta": -0.25}
+  },
+  {
+    "category": "improvement",
+    "intent": "positive_signal",
+    "headline": "Retain the night-batch scheduling improvement",
+    "text": "Eval #6 (night-batch-greener) improved from 0.75 with previous_skill to 1.0 with current_skill (+0.25). Its without_skill pass rate was 0.25.",
+    "eval_refs": [6],
+    "metrics": {"previous": 0.75, "current": 1.0, "delta": 0.25, "without_skill": 0.25}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Note four unchanged pass rates across iterations",
+    "text": "Current_skill and previous_skill pass rates were unchanged for evals #2, #3, #5, and #8. Together with three declines (#1, #4, #7) and one improvement (#6), this matches the run_summary regression_delta of -0.0563 in mean pass rate.",
+    "eval_refs": [2, 3, 5, 8],
+    "metrics": {"unchanged_evals": 4, "regressed_evals": 3, "improved_evals": 1, "mean_pass_rate_delta": -0.0563}
+  },
+  {
+    "category": "contradiction",
+    "intent": "action_needed",
+    "headline": "Resolve the SCI calculation grader-comparator disagreement",
+    "text": "Eval #4 (sci-per-request) is a minor contradiction: the grader preferred previous_skill (pass rates current 0.75, previous 1.0), but the comparator chose current_skill. Rubric scores were 10.0 for current_skill and 9.0 for previous_skill. Comparator reasoning: “Both responses calculate the operational intensity correctly and explain that embodied emissions were not supplied. A is slightly more precise about the stated grid-factor units, explicitly treating CO2e as conditional, and presents the SCI formula and boundary caveat. B is also clear and complete, but changes the supplied gCO2 factor to gCO2e without qualification and adds irrelevant repository-path commentary.”",
+    "eval_refs": [4],
+    "metrics": {"grader_preferred": "previous_skill", "comparator_winner": "current_skill", "current_skill_pass_rate": 0.75, "alternate_pass_rate": 1.0, "current_skill_rubric": 10.0, "previous_skill_rubric": 9.0, "severity": "minor"}
+  },
+  {
+    "category": "contradiction",
+    "intent": "action_needed",
+    "headline": "Resolve the renewable-claim grader-comparator disagreement",
+    "text": "Eval #7 (renewable-means-zero) is a minor contradiction: the grader preferred previous_skill (pass rates current 0.75, previous 1.0), but the comparator chose current_skill. Rubric scores were 10.0 for current_skill and 8.4 for previous_skill. Comparator reasoning: “A is more complete and technically precise: it gives the SCI formula with the functional-unit denominator, explains why renewable matching does not imply hourly/location-specific zero-carbon electricity, and offers concrete steps to assess the workload. B is clear and concise but omits the division by R in its formula and gives less practical guidance.”",
+    "eval_refs": [7],
+    "metrics": {"grader_preferred": "previous_skill", "comparator_winner": "current_skill", "current_skill_pass_rate": 0.75, "alternate_pass_rate": 1.0, "current_skill_rubric": 10.0, "previous_skill_rubric": 8.4, "severity": "minor"}
+  },
+  {
+    "category": "observation",
+    "intent": "positive_signal",
+    "headline": "Report the comparator's six-to-two preference for current skill",
+    "text": "In regression comparisons, the blind comparator preferred current_skill in 6 of 8 evals and previous_skill in 2; there were no ties. This is a comparator preference, not the same measure as assertion pass rate, and the two grader/comparator contradictions are evals #4 and #7.",
+    "eval_refs": [4, 7],
+    "metrics": {"current_wins": 6, "previous_wins": 2, "ties": 0, "contradictions": 2}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Report negligible runtime change but higher tool use",
+    "text": "Across 8 evals, mean current_skill time was 44.8006s versus 44.7705s without_skill (about 0.03s or 0.07% higher), while mean tool calls were 9.125 versus 1.625 (+7.5 calls). Current_skill mean pass rate was 0.9125 versus 0.7125 without_skill. Tokens and tool_errors are null, so token overhead and error-rate explanations cannot be assessed. Tool-call/pass-rate correlations are weak in these small samples (r≈0.25 current_skill, r≈0.02 without_skill); metrics are marked self_report.",
+    "eval_refs": [],
+    "metrics": {"eval_count": 8, "current_time_mean_seconds": 44.8006, "without_time_mean_seconds": 44.7705, "current_tool_calls_mean": 9.125, "without_tool_calls_mean": 1.625, "current_pass_rate_mean": 0.9125, "without_pass_rate_mean": 0.7125, "current_tool_calls_pass_rate_correlation": 0.2544, "without_tool_calls_pass_rate_correlation": 0.0177, "tokens_available": false, "tool_errors_available": false}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Record lower time alongside lower pass rate versus iteration 2",
+    "text": "The run_summary reports current_skill mean time 44.8006s versus previous_skill 59.1429s (14.3423s lower), but mean pass rate also fell from 0.9688 to 0.9125 (regression_delta -0.0563). These averages describe only 8 evals.",
+    "eval_refs": [],
+    "metrics": {"current_time_mean_seconds": 44.8006, "previous_time_mean_seconds": 59.1429, "time_delta_seconds": -14.3423, "current_pass_rate_mean": 0.9125, "previous_pass_rate_mean": 0.9688, "regression_delta": -0.0563, "eval_count": 8}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Treat the paired expectation pattern as a small sample",
+    "text": "Among 32 expectation rows with explicit results for both current_skill and without_skill, 22 passed in both, 8 passed only with current_skill, 1 passed only without_skill, and 1 failed in both. Eval #7 also has six expectation records with a missing variant result, so those cannot be classified as paired outcomes. Each configuration has only one run per eval, preventing a within-configuration flakiness assessment.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {"paired_expectations": 32, "non_discriminating": 22, "skill_adds_value": 8, "skill_hurts": 1, "broken": 1, "unpaired_expectation_records": 6, "runs_per_configuration_per_eval": 1}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Report no executor-flagged skill feedback",
+    "text": "The precomputed skill_feedback_rollup has zero blocking, major, and minor items, with no top references or missing inputs. Its missing_from_skill count decreased by 1 versus the previous iteration; no executor-flagged gap is available to cite.",
+    "eval_refs": [],
+    "metrics": {"blocking": 0, "major": 0, "minor": 0, "missing_from_skill_delta_vs_previous": -1}
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Note unavailable baseline-reuse and token cost data",
+    "text": "The metadata does not include skipped_without_skill, and tokens are null in the run summaries. Therefore the benchmark does not quantify executor runs saved through baseline reuse or token-cost tradeoffs. All eight listed eval IDs have current and previous-iteration results; no new eval is indicated in this comparison.",
+    "eval_refs": [],
+    "metrics": {"skipped_without_skill_present": false, "tokens_available": false, "new_evals_indicated": 0, "eval_count": 8}
+  }
+]

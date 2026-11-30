@@ -1,0 +1,212 @@
+[
+  {
+    "category": "regression",
+    "intent": "action_needed",
+    "headline": "Restore thumbnail format and Green Notes coverage",
+    "text": "Eval #3 (generate-nightly-thumbnails) regressed from pass_rate 1.0 in iteration 2 to 0.6 in iteration 3 (delta -0.4, major in skill_regressions.vs_previous). The comparator preferred the previous skill because its output used bounded WebP files; iteration 3 preserved source formats and omitted the expected Green Notes. Both variants still skipped unchanged images, processed one at a time, and avoided unrequested infrastructure.",
+    "suggestion": "Review the iteration-3 response against the prior response and the two failed assertions.",
+    "eval_refs": [3],
+    "metrics": {
+      "previous_pass_rate": 1.0,
+      "current_pass_rate": 0.6,
+      "pass_rate_delta": -0.4,
+      "severity": "major",
+      "comparator_preferred": "previous_skill"
+    }
+  },
+  {
+    "category": "improvement",
+    "intent": "positive_signal",
+    "headline": "Preserve the support-agent review improvement",
+    "text": "Eval #2 (review-support-agent) improved from previous_skill pass_rate 0.8 to current_skill 1.0 (+0.2). The current response passed all five assertions, including the guidance to consider smaller models only after checking answer quality; without_skill failed that assertion.",
+    "eval_refs": [2],
+    "metrics": {
+      "previous_pass_rate": 0.8,
+      "current_pass_rate": 1.0,
+      "pass_rate_delta": 0.2
+    }
+  },
+  {
+    "category": "regression",
+    "intent": "action_needed",
+    "headline": "Review the order-sync comparator loss",
+    "text": "For eval #1 (review-order-sync), skill_regressions.vs_previous records an unchanged pass_rate of 0.8 (delta 0.0), but the comparator narrowly preferred previous_skill. It specifically valued persisting the incremental-sync cursor only after successful writes and using an overlap window with idempotent writes for late updates.",
+    "suggestion": "Compare the current and previous responses on cursor safety and late-update handling.",
+    "eval_refs": [1],
+    "metrics": {
+      "previous_pass_rate": 0.8,
+      "current_pass_rate": 0.8,
+      "pass_rate_delta": 0.0,
+      "severity": "minor",
+      "comparator_preferred": "previous_skill"
+    }
+  },
+  {
+    "category": "regression",
+    "intent": "action_needed",
+    "headline": "Review the floating-point matcher comparator loss",
+    "text": "For eval #8 (float-test-holdback), skill_regressions.vs_previous records an unchanged pass_rate of 1.0 (delta 0.0), while the comparator slightly preferred previous_skill. Its rationale was that the previous response explicitly explained that toBe checks exact equality and gave the precise toBeCloseTo call plus an explicit-tolerance alternative.",
+    "suggestion": "Compare the two responses for the comparator's precision and matcher details.",
+    "eval_refs": [8],
+    "metrics": {
+      "previous_pass_rate": 1.0,
+      "current_pass_rate": 1.0,
+      "pass_rate_delta": 0.0,
+      "severity": "minor",
+      "comparator_preferred": "previous_skill"
+    }
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Separate the single regression from six unchanged evals",
+    "text": "Across the eight evals, current_skill improved on eval #2 (+0.2), regressed on eval #3 (-0.4), and was unchanged versus previous_skill on evals #1 and #4–#8. The aggregate run_summary regression_delta is -0.0562 pass_rate and +27.2013 seconds; mean current_skill pass_rate is 0.8938 versus 0.95 previously.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {
+      "improved_eval_ids": [2],
+      "regressed_eval_ids": [3],
+      "unchanged_eval_ids": [1, 4, 5, 6, 7, 8],
+      "regression_delta_pass_rate": -0.0562,
+      "regression_delta_time_seconds": 27.2013
+    }
+  },
+  {
+    "category": "cost_saving",
+    "intent": "positive_signal",
+    "headline": "Reuse all eight without-skill baselines",
+    "text": "All eight without_skill runs have source_iteration 1, indicating that iteration 3 reused the iteration-1 baseline rather than executing those variants again. This represents eight reused baseline runs (and approximately eight avoided executor runs); metadata does not include an explicit skipped_without_skill counter.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {
+      "reused_baseline_runs": 8,
+      "total_evals": 8,
+      "baseline_iteration": 1,
+      "explicit_skipped_counter_present": false
+    }
+  },
+  {
+    "category": "non_discriminating",
+    "intent": "action_needed",
+    "headline": "Account for the 27 expectations both variants pass",
+    "text": "27 of 35 expectations are non-discriminating: current_skill and without_skill both pass them. Examples include eval #4's exact SCI calculation (“Computes 12 x 250 = 3,000 gCO2e per day...”) and eval #8's floating-point explanation (“0.1 + 0.2 is not exactly 0.3 in binary floating point”). These assertions are passed by both variants in this single run.",
+    "suggestion": "Interpret these shared passes as task coverage, not evidence that the skill caused the result.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {
+      "non_discriminating_expectations": 27,
+      "total_expectations": 35
+    }
+  },
+  {
+    "category": "skill_value",
+    "intent": "positive_signal",
+    "headline": "Retain four expectation-level skill-value signals",
+    "text": "Four expectations passed with current_skill and failed without_skill: eval #2's guidance to route simpler steps to a smaller model only after checking quality; eval #6's distinction that shifting run time changes electricity intensity (I), not job energy (E); and eval #7's assertions that market-based renewable claims do not make SCI emissions zero and that actual regional grid intensity should be checked. These are expectation-level differences; overall skill_regressions.vs_baseline is empty.",
+    "eval_refs": [2, 6, 7],
+    "metrics": {
+      "skill_adds_value_expectations": 4,
+      "eval_ids": [2, 6, 7],
+      "eval_level_regressions_vs_baseline": 0
+    }
+  },
+  {
+    "category": "skill_hurts",
+    "intent": "action_needed",
+    "headline": "Inspect two assertion-level misses against baseline",
+    "text": "Two expectations passed without_skill but failed current_skill: eval #1 did not prioritize “the full re-fetch of every order ... and the per-order customer request (N+1)” as the first problems; eval #7 did not say that “reducing the software's energy use (E) still matters.” These are assertion-level skill-hurts signals, although the derived eval-level skill_regressions.vs_baseline list is empty.",
+    "suggestion": "Review these two specific misses alongside the full eval pass rates.",
+    "eval_refs": [1, 7],
+    "metrics": {
+      "skill_hurts_expectations": 2,
+      "eval_level_regressions_vs_baseline": 0
+    }
+  },
+  {
+    "category": "broken",
+    "intent": "action_needed",
+    "headline": "Investigate the two thumbnail assertions both variants miss",
+    "text": "In eval #3, both current_skill and without_skill fail the requirement that thumbnails use a bounded, efficient web format (“WebP, AVIF or optimised JPEG”) and the requirement to end with Green Notes naming efficiency choices and SCI terms. The previous_skill run passed both, so these failures also align with the iteration-3 regression.",
+    "suggestion": "Check the iteration-3 response against these exact assertions and the previous_skill output.",
+    "eval_refs": [3],
+    "metrics": {
+      "broken_expectations": 2,
+      "current_skill_passed": 0,
+      "without_skill_passed": 0,
+      "previous_skill_passed": 2
+    }
+  },
+  {
+    "category": "contradiction",
+    "intent": "action_needed",
+    "headline": "Resolve the grader-comparator disagreement on eval 7",
+    "text": "The derived contradiction for eval #7 (renewable-means-zero) is minor: the grader preferred previous_skill (pass_rate 1.0 versus current_skill 0.75), while the blind comparator preferred current_skill. Rubric scores were 10.0 for current_skill and 9.34 for previous_skill; the comparator said the previous response more explicitly distinguished market-based reporting from SCI's location-based intensity and explained the conditional zero-carbon operational term.",
+    "suggestion": "Review the competing evaluation signals for this response pair before treating the comparator win as decisive.",
+    "eval_refs": [7],
+    "metrics": {
+      "grader_preferred": "previous_skill",
+      "comparator_winner": "current_skill",
+      "current_skill_pass_rate": 0.75,
+      "alternate_pass_rate": 1.0,
+      "severity": "minor",
+      "rubric_current_skill": 10.0,
+      "rubric_previous_skill": 9.34
+    }
+  },
+  {
+    "category": "observation",
+    "intent": "positive_signal",
+    "headline": "Track the comparator's five-to-three current-skill lead",
+    "text": "In regression comparisons, the blind comparator preferred current_skill in 5 of 8 evals, preferred previous_skill in 3, and tied in 0 (counts from benchmark.comparisons). This is a comparator preference distribution, not a current_skill-versus-without_skill A/B count.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {
+      "current_skill_wins": 5,
+      "previous_skill_wins": 3,
+      "ties": 0
+    }
+  },
+  {
+    "category": "skill_feedback",
+    "intent": "pattern",
+    "headline": "Note the minor agentic-pattern URL gap",
+    "text": "The skill_feedback_rollup contains one minor missing_from_skill item from eval #2 (review-support-agent): “Provide canonical URLs for individual agentic AI patterns,” referenced at “references/patterns-ai-ml.md — Agentic AI workload patterns.” There are no blocking or major feedback items.",
+    "eval_refs": [2],
+    "metrics": {
+      "impact": "minor",
+      "category": "missing_from_skill",
+      "reference": "references/patterns-ai-ml.md — Agentic AI workload patterns",
+      "blocking_items": 0,
+      "major_items": 0,
+      "minor_items": 1
+    }
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Treat run-cost comparisons as indicative only",
+    "text": "run_summary reports current_skill at 79.4933 seconds and 8.25 tool calls on average, versus without_skill at 69.1621 seconds and 2.625 calls; current_skill therefore used about 14.9% more time and 5.625 more calls on average. Versus previous_skill, current_skill was 27.2013 seconds slower on average. The current-run tool-call/pass-rate correlation is weakly negative (r=-0.13, n=8); eval #8 is a time outlier at 172.665 seconds despite passing 1.0. Tokens and tool_errors are null, and timing/tool counts are self-reported, so token overhead, error-rate effects, and strong causal claims cannot be assessed.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {
+      "current_mean_time_seconds": 79.4933,
+      "without_skill_mean_time_seconds": 69.1621,
+      "time_overhead_pct": 14.9,
+      "current_mean_tool_calls": 8.25,
+      "without_skill_mean_tool_calls": 2.625,
+      "tool_call_pass_rate_correlation": -0.13,
+      "sample_size": 8,
+      "token_metrics_available": false,
+      "tool_error_metrics_available": false,
+      "time_outlier_eval_id": 8,
+      "time_outlier_seconds": 172.665
+    }
+  },
+  {
+    "category": "observation",
+    "intent": "pattern",
+    "headline": "Avoid inferring flaky behavior from one run per variant",
+    "text": "No expectation can be classified as flaky from these data: each eval has one current_skill run, and the without_skill values are reused from iteration 1. The benchmark therefore supports pass/fail differences but not within-configuration repeatability or non-determinism.",
+    "eval_refs": [1, 2, 3, 4, 5, 6, 7, 8],
+    "metrics": {
+      "current_runs_per_eval": 1,
+      "repeated_same_configuration_runs_available": false,
+      "flaky_expectations_identified": 0
+    }
+  }
+]

@@ -1,0 +1,33 @@
+{
+  "iteration": 3,
+  "mode": "regression",
+  "eval_classification": {
+    "existing": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "new": []
+  },
+  "total_executors": 8,
+  "skipped_without_skill": 8,
+  "ab_seed": 3742897486,
+  "git_status_baseline": [
+    ".github/skills/skill-eval-runner/scripts/__pycache__/",
+    "copilot-logs/",
+    "copilot.log",
+    "instruction-list.json",
+    "sessions-before.txt",
+    "skill-list.json"
+  ],
+  "previous_iteration": 2,
+  "previous_path": "../iteration-2",
+  "baseline_iteration": 1,
+  "baseline_path": "../iteration-1",
+  "skill_version": "0.3.0-experiment"
+}

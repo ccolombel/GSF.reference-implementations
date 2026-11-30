@@ -1,0 +1,280 @@
+{
+  "label": "v0.3.0",
+  "set": "hard",
+  "trials": 3,
+  "skillRevision": "f9c2daaee2451ab59c0aec6f0a9e26ba4594aba0",
+  "competitors": [
+    "foursight-code-review",
+    "foursight-code-assessment",
+    "commit-message-writer",
+    "release-note-writer"
+  ],
+  "excludedTools": [
+    "task"
+  ],
+  "model": "gpt-6-luna",
+  "effort": "medium",
+  "copilotVersion": "1.0.106",
+  "shouldTrigger": {
+    "total": 18,
+    "triggered": 18
+  },
+  "shouldNotTrigger": {
+    "total": 18,
+    "triggered": 2
+  },
+  "cases": [
+    {
+      "source": "triggers-hard",
+      "id": "h1",
+      "trial": 1,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h2",
+      "trial": 1,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h3",
+      "trial": 1,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h4",
+      "trial": 1,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h5",
+      "trial": 1,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h6",
+      "trial": 1,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h7",
+      "trial": 1,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h8",
+      "trial": 1,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h9",
+      "trial": 1,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h10",
+      "trial": 1,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h11",
+      "trial": 1,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h12",
+      "trial": 1,
+      "should_trigger": false,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h1",
+      "trial": 2,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h2",
+      "trial": 2,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h3",
+      "trial": 2,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h4",
+      "trial": 2,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h5",
+      "trial": 2,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h6",
+      "trial": 2,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h7",
+      "trial": 2,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h8",
+      "trial": 2,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h9",
+      "trial": 2,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h10",
+      "trial": 2,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h11",
+      "trial": 2,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h12",
+      "trial": 2,
+      "should_trigger": false,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h1",
+      "trial": 3,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h2",
+      "trial": 3,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h3",
+      "trial": 3,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h4",
+      "trial": 3,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h5",
+      "trial": 3,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h6",
+      "trial": 3,
+      "should_trigger": true,
+      "triggered": true
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h7",
+      "trial": 3,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h8",
+      "trial": 3,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h9",
+      "trial": 3,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h10",
+      "trial": 3,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h11",
+      "trial": 3,
+      "should_trigger": false,
+      "triggered": false
+    },
+    {
+      "source": "triggers-hard",
+      "id": "h12",
+      "trial": 3,
+      "should_trigger": false,
+      "triggered": false
+    }
+  ]
+}
